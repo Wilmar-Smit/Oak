@@ -7,7 +7,7 @@
 
 namespace oak {
 
-class Window : oak::Iwindow {
+class Window : public oak::Iwindow {
 
   private:
     SDL_Window* window = nullptr;

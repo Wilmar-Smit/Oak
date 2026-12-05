@@ -1,8 +1,8 @@
 #include "App.hpp"
 #include "Event/Event.hpp"
 #include "Window/Iwindow.hpp"
-#include "Window/Oak_Window.hpp"
 #include <expected>
+#include <iostream>
 #include <memory>
 #include <string>
 #include <utility>
@@ -27,7 +27,7 @@ expected<bool, string> App::init(Iwindow* window) {
     return true;
 }
 
-expected<bool, string> App::start_loop() {
+expected<string, string> App::start_loop() {
     window->start();
     bool running = true;
 
@@ -40,6 +40,9 @@ expected<bool, string> App::start_loop() {
                 running = false;
                 break;
             }
+            case oak::Event_Type::NOP: {
+                break;
+            }
             default: {
             }
             }
@@ -48,6 +51,6 @@ expected<bool, string> App::start_loop() {
         // Renderer
     }
 
-    return true;
+    return "Exited Successfully";
 }
 } // namespace oak

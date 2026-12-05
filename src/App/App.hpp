@@ -32,6 +32,6 @@ class App final {
      * @returns True for everything finished as expected string for errors (error message is string
      * )
      */
-    expected<bool, string> start_loop();
+    expected<string, string> start_loop();
 };
 } // namespace oak
