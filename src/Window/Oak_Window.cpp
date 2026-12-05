@@ -6,8 +6,6 @@
 
 #include "Renderer/ResourceManager/ResourceManager.hpp"
 #include "SDL3/SDL.h"
-#include "SDL3/SDL_init.h"
-#include "SDL3/SDL_video.h"
 #include <expected>
 #include <memory>
 #include <stdexcept>
