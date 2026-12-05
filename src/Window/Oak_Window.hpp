@@ -3,7 +3,6 @@
 #include "Event/Event.hpp"
 #include "Window/Iwindow.hpp"
 #include <SDL3/SDL.h>
-#include <event2/event_struct.h>
 #include <memory>
 
 namespace oak {
