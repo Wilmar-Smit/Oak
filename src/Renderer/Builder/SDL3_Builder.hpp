@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Renderer/Builder/WgpuBuilder.hpp"
+struct SDL_Window;
 namespace oak {
 
 class SDL3_Builder : public oak::WgpuBuilder {
