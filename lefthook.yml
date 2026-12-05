@@ -14,6 +14,8 @@ pre-commit:
       glob: "*.{cpp,hpp}"
       run: just format
       stage_fixed: true
+    header-guards:
+      run: just lint-guards
 
 commit-msg:
   commands:
