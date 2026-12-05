@@ -7,6 +7,7 @@
 #include "Renderer/ResourceManager/ResourceManager.hpp"
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_video.h"
+#include <expected>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -20,7 +21,7 @@ std::expected<bool, std::string> Window::init_window() {
 
     if (this->window == nullptr) {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window: %s\n", SDL_GetError());
-        return "Failed to initialise SDL window";
+        return std::unexpected("Failed to initialise SDL window");
     } else {
         return true;
     }

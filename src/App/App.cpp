@@ -29,11 +29,10 @@ expected<bool, string> App::init(Iwindow* window) {
 
 expected<bool, string> App::start_loop() {
     window->start();
-    std::unique_ptr<Input> event;
     bool running = true;
 
     while (running) {
-
+        std::unique_ptr<Input> event = window->PollEvents();
         if (event) {
 
             switch (event->type) {

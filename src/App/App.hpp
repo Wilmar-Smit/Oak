@@ -20,6 +20,7 @@ class App final {
 
   public:
     explicit App();
+
     /**
      * @brief Inializes App based on the window manager provided
      */
