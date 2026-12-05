@@ -15,7 +15,6 @@ constexpr Event_Type SDL_Event_Adapter::Convert_Type(SDL_Event event) {
         return Event_Type::CLOSE;
     case SDL_EVENT_KEY_DOWN:
         return Convert_Input_Type(event);
-
     default:
         return Event_Type::NOP;
     }

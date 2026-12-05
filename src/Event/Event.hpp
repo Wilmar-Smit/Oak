@@ -1,10 +1,10 @@
 #pragma once
 
 namespace oak {
-/**
- * An input Wrapper that I can use to map Window events to my own
- */
 
+/**
+ * @breif an event wrapper for OAK
+ */
 enum class Event_Type { CLOSE, NOP, ESC };
 
 class Event {

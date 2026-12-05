@@ -2,9 +2,9 @@
 
 #include "Event/Event.hpp"
 #include "Window/Iwindow.hpp"
-#include <SDL3/SDL.h>
 #include <memory>
 
+struct SDL_Window;
 namespace oak {
 
 class Window : public oak::Iwindow {
