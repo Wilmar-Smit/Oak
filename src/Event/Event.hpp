@@ -5,7 +5,7 @@ namespace oak {
  * An input Wrapper that I can use to map Window events to my own
  */
 
-enum class Event_Type { CLOSE, NOP };
+enum class Event_Type { CLOSE, NOP, ESC };
 
 class Event {
 

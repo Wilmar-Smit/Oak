@@ -36,6 +36,7 @@ expected<string, string> App::start_loop() {
         if (event) {
 
             switch (event->type) {
+            case oak::Event_Type::ESC:
             case oak::Event_Type::CLOSE: {
                 running = false;
                 break;

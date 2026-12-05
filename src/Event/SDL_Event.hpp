@@ -12,6 +12,7 @@ class SDL_Event_Adapter : public Event {
 
   private:
     static constexpr Event_Type Convert_Type(SDL_Event event);
+    static constexpr Event_Type Convert_Input_Type(SDL_Event event);
 };
 
 } // namespace oak
