@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Input/Input.hpp"
+#include "Event/Event.hpp"
 #include "Renderer/ResourceManager/ResourceManager.hpp"
 #include <expected>
 #include <memory>
@@ -32,7 +32,7 @@ class Iwindow {
     /**
      * Returns the current events from the window returned into Oaks adapter
      */
-    virtual std::unique_ptr<Input> PollEvents() = 0;
+    virtual std::unique_ptr<Event> PollEvents() = 0;
 
     Iwindow() {};
 

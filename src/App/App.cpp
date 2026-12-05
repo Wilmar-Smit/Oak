@@ -1,5 +1,5 @@
 #include "App.hpp"
-#include "Input/Input.hpp"
+#include "Event/Event.hpp"
 #include "Window/Iwindow.hpp"
 #include "Window/Oak_Window.hpp"
 #include <expected>
@@ -32,11 +32,11 @@ expected<bool, string> App::start_loop() {
     bool running = true;
 
     while (running) {
-        std::unique_ptr<Input> event = window->PollEvents();
+        std::unique_ptr<Event> event = window->PollEvents();
         if (event) {
 
             switch (event->type) {
-            case oak::Input_Type::CLOSE: {
+            case oak::Event_Type::CLOSE: {
                 running = false;
                 break;
             }
@@ -47,5 +47,7 @@ expected<bool, string> App::start_loop() {
         // game engine
         // Renderer
     }
+
+    return true;
 }
 } // namespace oak
