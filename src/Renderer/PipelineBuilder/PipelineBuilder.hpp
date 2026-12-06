@@ -1,5 +1,8 @@
 #pragma once
 namespace oak {
 
-class Drawer {};
+class PipelineBuilder {
+  public:
+  private:
+};
 } // namespace oak

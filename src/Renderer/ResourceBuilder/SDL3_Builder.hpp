@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Renderer/Builder/WgpuBuilder.hpp"
+#include "Renderer/ResourceBuilder/WgpuBuilder.hpp"
 struct SDL_Window;
 namespace oak {
 
