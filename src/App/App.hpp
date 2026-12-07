@@ -32,5 +32,10 @@ class App final {
      * )
      */
     expected<string, string> start_loop();
+
+    /**
+     * @brief a configured start using SDL that will be setup again soon
+     */
+    int SDL_Start();
 };
 } // namespace oak

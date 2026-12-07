@@ -1,7 +1,9 @@
 #include "App.hpp"
 #include "Window/Event/Event.hpp"
 #include "Window/Iwindow.hpp"
+#include "Window/Oak_Window.hpp"
 #include <expected>
+#include <iostream>
 #include <memory>
 #include <string>
 #include <utility>
@@ -39,4 +41,25 @@ expected<string, string> App::start_loop() {
 
     return "Exited Successfully";
 }
+
+int App::SDL_Start() {
+
+    auto initLog = this->init(new Window{});
+
+    if (!initLog.has_value()) {
+        std::cout << std::format("Oak initation into error {}", initLog.error());
+        return -1;
+    }
+
+    auto runLog = this->start_loop();
+
+    if (!runLog.has_value()) {
+        std::cout << std::format("Oak Runtime ran into error {}", runLog.error());
+    }
+
+    std::cout << std::format("Oak Finished runtime finished {}", *runLog);
+
+    return 0;
+}
+
 } // namespace oak
