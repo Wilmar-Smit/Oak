@@ -21,6 +21,7 @@ class App final {
 
     /**
      * @brief Inializes App based on the window manager provided
+     *
      */
     expected<bool, string> init(Iwindow* window);
 
