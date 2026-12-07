@@ -1,10 +1,6 @@
 #include "Oak_Window.hpp"
 #include "Event/Event.hpp"
 #include "Event/SDL_Event.hpp"
-#include "Renderer/Builder/SDL3_Builder.hpp"
-#include "Renderer/Builder/WgpuBuilder.hpp"
-
-#include "Renderer/ResourceManager/ResourceManager.hpp"
 #include "SDL3/SDL.h"
 #include <expected>
 #include <memory>
@@ -26,6 +22,7 @@ std::expected<bool, std::string> Window::init_window() {
     }
 }
 std::expected<std::unique_ptr<ResourceManager>, std::string> Window::init_resources() {
+    /*
     std::unique_ptr<WgpuBuilder> builder = std::make_unique<SDL3_Builder>(this->window);
     ResourceManager* resources = nullptr;
     try {
@@ -37,6 +34,7 @@ std::expected<std::unique_ptr<ResourceManager>, std::string> Window::init_resour
     }
 
     return std::unique_ptr<ResourceManager>(resources);
+    */
 }
 
 void Window::start() { SDL_ShowWindow(this->window); }

@@ -10,21 +10,7 @@ namespace oak {
 
 App::App() {}
 
-expected<bool, string> App::init(Iwindow* window) {
-    this->window = std::unique_ptr<Iwindow>(window);
-
-    auto window_init = window->init_window();
-    if (!window_init) {
-        return std::unexpected(std::move(window_init.error()));
-    }
-
-    auto resource_init = window->init_resources();
-    if (!resource_init) {
-        return std::unexpected<std::string>(resource_init.error());
-    }
-    gpu_resources = std::move(*resource_init);
-    return true;
-}
+expected<bool, string> App::init(Iwindow* window) {}
 
 expected<string, string> App::start_loop() {
     window->start();

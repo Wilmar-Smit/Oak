@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Event/Event.hpp"
-#include "Renderer/ResourceManager/ResourceManager.hpp"
 #include <expected>
 #include <memory>
 #include <string>

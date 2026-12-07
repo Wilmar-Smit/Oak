@@ -1,6 +1,4 @@
 #pragma once
-
-#include "Renderer/ResourceManager/ResourceManager.hpp"
 #include <expected>
 #include <memory>
 #include <string>
@@ -15,7 +13,7 @@ class Iwindow;
  */
 class App final {
   private:
-    std::unique_ptr<ResourceManager> gpu_resources;
+    // std::unique_ptr<ResourceManager> gpu_resources;
     std::unique_ptr<Iwindow> window;
 
   public:

@@ -1,11 +1,7 @@
 #include "App/App.hpp"
-#include "Renderer/Builder/SDL3_Builder.hpp"
 #include "Window/Oak_Window.hpp"
 #include <format>
 #include <iostream>
-#include <ostream>
-#include <stdexcept>
-#include <webgpu/webgpu.h>
 
 int main() {
 

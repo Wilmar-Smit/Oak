@@ -25,6 +25,7 @@
         libXinerama
         libGL
         mesa
+        vulkan-validation-layers
       ];
     in
     {
@@ -53,6 +54,10 @@
             glm
             catch2_3
             zlib
+            vulkan-validation-layers
+            vulkan-tools
+            shaderc
+            vulkan-utility-libraries
           ]
           ++ runtimeLibs;
 
