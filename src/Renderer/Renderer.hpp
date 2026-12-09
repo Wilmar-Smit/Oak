@@ -5,6 +5,7 @@ class Renderer {
   private:
   public:
     Renderer() {};
+    virtual ~Renderer() {};
     /**
      * @brief Does a simple draw to the app to test the api connection works
      */
