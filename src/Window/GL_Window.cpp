@@ -1,7 +1,10 @@
 #include "GL_Window.hpp"
 #include "Renderer/ResourceManager/ResourceManager.hpp"
 #include "SDL3/SDL_video.h"
+#include "Window/Event/Event.hpp"
+#include "Window/Event/SDL_Event.hpp"
 #include "Window/Iwindow.hpp"
+#include <SDL3/SDL_events.h>
 #include <expected>
 #include <glbinding/gl46core/gl.h>
 #include <glbinding/glbinding.h>
@@ -21,7 +24,7 @@ std::expected<bool, std::string> GL_Window::init_window() {
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
     SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8);
 
-    this->window = SDL_CreateWindow("Oak", 400, 400, SDL_WINDOW_OPENGL);
+    this->window = SDL_CreateWindow("Oak", 1200, 800, SDL_WINDOW_OPENGL);
 
     if (!this->window) {
         return std::unexpected("Failed to create opengl window");
@@ -59,6 +62,13 @@ std::expected<std::unique_ptr<ResourceManager>, std::string> GL_Window::init_res
     return std::unique_ptr<ResourceManager>();
 }
 
-std::unique_ptr<oak::Event> GL_Window::PollEvents() { return nullptr; }
+std::unique_ptr<oak::Event> GL_Window::PollEvents() {
+    SDL_Event event;
+    if (!SDL_PollEvent(&event)) {
+        return nullptr;
+    }
+
+    return std::make_unique<oak::SDL_Event_Adapter>(event);
+}
 
 } // namespace oak
