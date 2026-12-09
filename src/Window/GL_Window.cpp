@@ -24,7 +24,8 @@ std::expected<bool, std::string> GL_Window::init_window() {
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
     SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8);
 
-    this->window = SDL_CreateWindow("Oak", 1200, 800, SDL_WINDOW_OPENGL);
+    this->window = SDL_CreateWindow("Oak", this->width, this->height,
+                                    SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
 
     if (!this->window) {
         return std::unexpected("Failed to create opengl window");
@@ -66,6 +67,18 @@ std::unique_ptr<oak::Event> GL_Window::PollEvents() {
     SDL_Event event;
     if (!SDL_PollEvent(&event)) {
         return nullptr;
+    }
+
+    if (event.type == SDL_EVENT_WINDOW_RESIZED) {
+
+        int pixel_width = 0;
+        int pixel_height = 0;
+        SDL_GetWindowSizeInPixels(this->window, &pixel_width, &pixel_height);
+
+        this->width = pixel_width;
+        this->height = pixel_height;
+
+        gl::glViewport(0, 0, pixel_width, pixel_height);
     }
 
     return std::make_unique<oak::SDL_Event_Adapter>(event);

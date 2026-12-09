@@ -11,6 +11,10 @@ class ResourceManager;
 class Iwindow {
 
   private:
+  protected:
+    int width = 1200;
+    int height = 800;
+
   public:
     /**
      * @brief  creates the window within the expected provider
@@ -21,7 +25,7 @@ class Iwindow {
      */
     virtual std::expected<std::unique_ptr<ResourceManager>, std::string> init_resources() = 0;
     /**
-     * @breif destroys window (de-allocate memory)
+     * @brief destroys window (de-allocate memory)
      */
     virtual void stop() = 0;
     /**
