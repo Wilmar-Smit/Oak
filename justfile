@@ -42,7 +42,7 @@ test-headless: build
     xvfb-run -a ctest --preset dev
 
 format:
-    find include src tests -type f \( -name "*.cpp" -o -name "*.hpp" \) -exec clang-format --style=file:.clang/.clang-format -i {} +
+    find src tests -type f \( -name "*.cpp" -o -name "*.hpp" \) -exec clang-format --style=file:.clang/.clang-format -i {} +
 
 lint:
     @if [ ! -f build/dev/compile_commands.json ]; then just configure; fi
@@ -50,7 +50,7 @@ lint:
 
 lint-guards:
     @echo "Checking for header guards (#pragma once or #ifndef)..."
-    @find src include -name "*.h" -o -name "*.hpp" | while read -r file; do if ! head -n 10 "$file" | grep -qE "#pragma once|#ifndef"; then echo "❌ Error: Missing header guard in $file"; exit 1; fi; done
+    @find src -name "*.h" -o -name "*.hpp" | while read -r file; do if ! head -n 10 "$file" | grep -qE "#pragma once|#ifndef"; then echo "❌ Error: Missing header guard in $file"; exit 1; fi; done
     @echo "All Headers pass"
 
 ci: lint lint-guards test-headless

@@ -29,7 +29,7 @@ class Iwindow {
      */
     virtual void start() = 0;
     /**
-     * Returns the current events from the window returned into Oaks adapter
+     * @brief Returns the current events from the window returned into Oaks adapter
      */
     virtual std::unique_ptr<Event> PollEvents() = 0;
 

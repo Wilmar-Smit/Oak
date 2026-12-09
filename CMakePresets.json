@@ -23,7 +23,7 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "BUILD_TESTING": "ON",
-        "CMAKE_CXX_FLAGS": "-Wdocumentation"
+        "CMAKE_CXX_FLAGS": "-Wdocumentation -Werror=return-type"
       }
     },
     {

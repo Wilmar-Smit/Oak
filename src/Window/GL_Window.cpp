@@ -1,0 +1,63 @@
+#include "GL_Window.hpp"
+#include "SDL3/SDL_video.h"
+#include "Window/Iwindow.hpp"
+#include <expected>
+#include <glbinding/gl46core/gl.h>
+#include <glbinding/glbinding.h>
+#include <memory>
+namespace oak {
+
+void GL_Window::stop() {}
+
+void GL_Window::start() {}
+
+std::expected<bool, std::string> GL_Window::init_window() {
+
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 6);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+    SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+    SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+    SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8);
+
+    this->window = SDL_CreateWindow("Oak", 400, 400, SDL_WINDOW_OPENGL);
+
+    if (!this->window) {
+        return std::unexpected("Failed to create opengl window");
+    }
+
+    this->gl_context = SDL_GL_CreateContext(this->window);
+    if (!this->gl_context) {
+        SDL_DestroyWindow(this->window);
+        this->window = nullptr;
+        return std::unexpected(std::string("Failed to create OpenGL context: ") + SDL_GetError());
+    }
+
+    if (!SDL_GL_MakeCurrent(this->window, this->gl_context)) {
+        SDL_GL_DestroyContext(this->gl_context);
+        SDL_DestroyWindow(this->window);
+        this->gl_context = nullptr;
+        this->window = nullptr;
+        return std::unexpected(std::string("Failed to make OpenGL context current: ") +
+                               SDL_GetError());
+    }
+
+    // vsync
+    SDL_GL_SetSwapInterval(1);
+
+    glbinding::initialize(
+        [](const char* name) {
+            return reinterpret_cast<glbinding::ProcAddress>(SDL_GL_GetProcAddress(name));
+        },
+        false);
+
+    return true;
+}
+
+std::expected<std::unique_ptr<ResourceManager>, std::string> GL_Window::init_resources() {
+    return std::unique_ptr<ResourceManager>(nullptr);
+}
+
+std::unique_ptr<oak::Event> GL_Window::PollEvents() { return nullptr; }
+
+} // namespace oak

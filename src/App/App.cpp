@@ -1,7 +1,7 @@
 #include "App.hpp"
 #include "Window/Event/Event.hpp"
+#include "Window/GL_Window.hpp"
 #include "Window/Iwindow.hpp"
-#include "Window/Oak_Window.hpp"
 #include <expected>
 #include <iostream>
 #include <memory>
@@ -12,7 +12,10 @@ namespace oak {
 
 App::App() {}
 
-expected<bool, string> App::init(Iwindow* window) {}
+expected<bool, string> App::init_window(Iwindow* window) {
+    this->window = std::unique_ptr<Iwindow>(window);
+    return this->window->init_window();
+}
 
 expected<string, string> App::start_loop() {
     window->start();
@@ -42,9 +45,9 @@ expected<string, string> App::start_loop() {
     return "Exited Successfully";
 }
 
-int App::SDL_Start() {
+int App::SDL_GL_Start() {
 
-    auto initLog = this->init(new Window{});
+    auto initLog = this->init_window(new GL_Window{});
 
     if (!initLog.has_value()) {
         std::cout << std::format("Oak initation into error {}", initLog.error());

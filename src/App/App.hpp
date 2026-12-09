@@ -1,12 +1,11 @@
 #pragma once
+#include "Window/Iwindow.hpp"
 #include <expected>
 #include <memory>
 #include <string>
-
 using std::expected;
 using std::string;
 namespace oak {
-class Iwindow;
 
 /**
  * @brief Manages resources between window, engine and renderer
@@ -23,7 +22,7 @@ class App final {
      * @brief Inializes App based on the window manager provided
      *
      */
-    expected<bool, string> init(Iwindow* window);
+    expected<bool, string> init_window(Iwindow* window);
 
     /**
      * @brief here game loop is started with engine and renderer this is the actual engine loop
@@ -36,6 +35,6 @@ class App final {
     /**
      * @brief a configured start using SDL that will be setup again soon
      */
-    int SDL_Start();
+    int SDL_GL_Start();
 };
 } // namespace oak

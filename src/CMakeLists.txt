@@ -30,10 +30,12 @@ target_link_libraries(oak_lib
         glm::glm
         spdlog::spdlog
         Vulkan::Vulkan
+        OpenGL::GL
+        glbinding::glbinding
     PRIVATE
         SDL3::SDL3
+        glfw
 )
-
 target_compile_options(oak_lib PRIVATE -Wall -Wextra -Wpedantic)
 
 # Main executable built from src/oak.cpp

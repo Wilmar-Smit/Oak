@@ -50,6 +50,7 @@
             doxygen
             graphviz
             sdl3
+            glfw
             spdlog
             glm
             catch2_3
@@ -58,12 +59,17 @@
             vulkan-tools
             shaderc
             vulkan-utility-libraries
+            libglvnd.dev
+            glbinding
+            mesa-demos
           ]
           ++ runtimeLibs;
 
         NIX_SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
 
         GLIBC_LOCALES_PATH = "${pkgs.glibcLocales}";
+
+        LIBGL_DRIVERS_PATH = "${pkgs.mesa}/lib/dri";
 
         LD_LIBRARY_PATH =
           pkgs.lib.makeLibraryPath runtimeLibs
