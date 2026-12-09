@@ -1,4 +1,5 @@
 #include "GL_Window.hpp"
+#include "Renderer/ResourceManager/ResourceManager.hpp"
 #include "SDL3/SDL_video.h"
 #include "Window/Iwindow.hpp"
 #include <expected>
@@ -55,7 +56,7 @@ std::expected<bool, std::string> GL_Window::init_window() {
 }
 
 std::expected<std::unique_ptr<ResourceManager>, std::string> GL_Window::init_resources() {
-    return std::unique_ptr<ResourceManager>(nullptr);
+    return std::unique_ptr<ResourceManager>();
 }
 
 std::unique_ptr<oak::Event> GL_Window::PollEvents() { return nullptr; }
