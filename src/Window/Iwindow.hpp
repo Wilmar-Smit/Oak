@@ -6,8 +6,7 @@
 #include <string>
 namespace oak {
 enum class Input_Type;
-class ResourceManager;
-
+class Renderer;
 class Iwindow {
 
   private:
@@ -23,7 +22,7 @@ class Iwindow {
     /**
      * @brief creates the GPU resources (WEGPU)
      */
-    virtual std::expected<std::unique_ptr<ResourceManager>, std::string> init_resources() = 0;
+    virtual std::expected<std::unique_ptr<Renderer>, std::string> init_Renderer() = 0;
     /**
      * @brief destroys window (de-allocate memory)
      */

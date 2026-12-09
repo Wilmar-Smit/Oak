@@ -5,8 +5,6 @@
 #include <expected>
 #include <iostream>
 #include <memory>
-#include <string>
-#include <utility>
 
 namespace oak {
 
@@ -19,6 +17,7 @@ expected<bool, string> App::init_window(Iwindow* window) {
 
 expected<string, string> App::start_loop() {
     window->start();
+
     bool running = true;
 
     while (running) {
