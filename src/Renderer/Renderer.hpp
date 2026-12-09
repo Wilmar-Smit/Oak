@@ -3,6 +3,7 @@
 namespace oak {
 class Renderer {
   private:
+  protected:
   public:
     Renderer() {};
     virtual ~Renderer() {};
@@ -11,7 +12,6 @@ class Renderer {
      */
     virtual void Draw_test() = 0;
 
-  protected:
     /**
      * @brief Draws the given resources converted to its preferred platform using pointer exchange
      *

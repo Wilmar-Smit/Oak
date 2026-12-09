@@ -7,12 +7,12 @@ class GL_Renderer : public Renderer {
   private:
     SDL_Window* window = nullptr;
 
+  protected:
   public:
     GL_Renderer(SDL_Window* window);
 
     virtual void Draw_test();
 
-  protected:
     virtual void Draw();
 };
 } // namespace oak
