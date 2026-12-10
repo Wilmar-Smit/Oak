@@ -3,6 +3,7 @@
 #include <glbinding/gl/types.h>
 #include <vector>
 namespace oak {
+
 class VBO {
 
   public:
@@ -22,7 +23,7 @@ class VBO {
     VBO& operator=(VBO&& other) noexcept;
 
   private:
-    static const int GL_FLOAT_SIZE = sizeof(gl::GLfloat);
+    static constexpr int GL_FLOAT_SIZE = sizeof(gl::GLfloat);
     gl::GLuint ID;
     std::vector<gl::GLfloat> data;
 };

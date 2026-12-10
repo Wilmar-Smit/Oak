@@ -12,6 +12,7 @@ VBO::VBO(std::vector<float>& data) {
     gl::glBufferData(gl::GLenum::GL_ARRAY_BUFFER, data.size() * GL_FLOAT_SIZE, data.data(),
                      gl::GL_STATIC_DRAW);
 }
+
 VBO::~VBO() {
     if (ID != 0) {
         gl::glDeleteBuffers(1, &ID);
