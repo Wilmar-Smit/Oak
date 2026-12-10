@@ -14,5 +14,7 @@ class GL_Renderer : public Renderer {
     virtual void Draw_test();
 
     virtual void Draw();
+
+    virtual void Submit();
 };
 } // namespace oak

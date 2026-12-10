@@ -1,5 +1,6 @@
 #pragma once
 #include "Renderer/Renderer.hpp"
+#include "Window/Event/Event.hpp"
 #include "Window/Iwindow.hpp"
 #include <expected>
 #include <memory>
@@ -16,6 +17,7 @@ class App final {
     // std::unique_ptr<ResourceManager> gpu_resources;
     std::unique_ptr<Iwindow> window;
     std::unique_ptr<Renderer> renderer;
+    bool running = false;
 
     /**
      * @brief Inializes App based on the window manager provided
@@ -27,6 +29,12 @@ class App final {
      * @brief Init Renderer using the window
      */
     expected<bool, string> init_Renderer();
+
+    /**
+     * @brief handles app related events, passes game related events to engine
+     * @note event is a reference passed through. Automatically will pass events through to engine
+     */
+    void handle_Events(std::unique_ptr<Event>& event);
 
   public:
     explicit App();

@@ -15,11 +15,18 @@ class Renderer {
     /**
      * @brief Draws the given resources converted to its preferred platform using pointer exchange
      *
-     * @Description It will convert oak data descriptions into renderer specific objects
-     * This will be oak pipelines (roots if you will ;) ) that explicitely format the data similarly
-     * as to how vulkan and webgpu set strict pipelines. In doing so the engine can generate the
-     * formats needed to render the objects using nodes where .
      */
-    virtual void Draw(/* Engine resources TDB */) = 0;
+    virtual void Draw() = 0;
+
+    /**
+     * @brief Submits data to be put into new / existing pipelines by the renderer
+     *
+     * @description used for submitting data additions to the the renderer. Renderer will place into
+     * lists it maintains. Initially everything is allocated its own VBO, VAO. planned additions are
+     * Static mesh allocations where individual meshes that do not change are combined into one
+     * larger mesh if they share a material dev must explictely state they will not move.
+     *
+     */
+    virtual void Submit() = 0;
 };
 } // namespace oak

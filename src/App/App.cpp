@@ -30,10 +30,23 @@ expected<bool, string> App::init_Renderer() {
 expected<string, string> App::start_loop() {
     window->start();
 
-    bool running = true;
-
+    running = true;
+    std::unique_ptr<Event> event;
     while (running) {
-        std::unique_ptr<Event> event = window->PollEvents();
+
+        handle_Events(event);
+        // game engine
+        // Renderer
+        renderer->Draw();
+    }
+
+    return "Exited Successfully";
+}
+
+void App::handle_Events(std::unique_ptr<Event>& event) {
+    do {
+        event = window->PollEvents();
+
         if (event) {
 
             switch (event->type) {
@@ -49,12 +62,7 @@ expected<string, string> App::start_loop() {
             }
             }
         }
-        // game engine
-        // Renderer
-        renderer->Draw();
-    }
-
-    return "Exited Successfully";
+    } while (event);
 }
 
 int App::SDL_GL_Start() {
