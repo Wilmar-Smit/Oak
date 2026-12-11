@@ -1,7 +1,10 @@
 #pragma once
 
+#include "Renderer/OpenGL/Pipeline/VAO.hpp"
+#include "Renderer/Pipeline_dsc.hpp"
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/types.h>
+#include <memory>
 namespace oak {
 
 /**
@@ -9,6 +12,8 @@ namespace oak {
  */
 class GL_Pipeline {
   public:
+    GL_Pipeline(const Pipeline_dsc& dsc);
+
     static constexpr gl::GLuint sizeOfGLType(gl::GLenum type) {
         switch (type) {
         case gl::GL_FLOAT:
@@ -34,5 +39,7 @@ class GL_Pipeline {
 
   private:
   protected:
+    const Pipeline_dsc pipeline_dsc;
+    const std::unique_ptr<VAO> vao;
 };
 } // namespace oak

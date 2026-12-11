@@ -15,7 +15,7 @@ class VAO {
     gl::GLsizei stride = 0;
 
   public:
-    VAO(const std::vector<Layout_dsc>& dsc);
+    explicit VAO(const std::vector<Layout_dsc>& dsc);
     ~VAO();
     void bind();
     void bindVBO(gl::GLuint VBO_ID);

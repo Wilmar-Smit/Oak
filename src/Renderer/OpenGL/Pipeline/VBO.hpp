@@ -8,7 +8,7 @@ namespace oak {
 
 class VBO {
   public:
-    VBO(const void* data, gl::GLsizeiptr sizeBytes);
+    VBO(const void* data, size_t sizeBytes);
 
     template <typename T>
     VBO(std::span<const T> vertices)

@@ -5,7 +5,7 @@
 
 namespace oak {
 
-VBO::VBO(const void* data, gl::GLsizeiptr sizeBytes) {
+VBO::VBO(const void* data, size_t sizeBytes) {
     gl::glCreateBuffers(1, &ID);
     gl::glNamedBufferStorage(ID, sizeBytes, data, gl::BufferStorageMask::GL_NONE_BIT);
 }
