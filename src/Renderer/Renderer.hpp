@@ -1,10 +1,8 @@
 #pragma once
 
-#include "Renderer/Pipeline.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <cstddef>
-#include <memory>
-#include <vector>
+
 namespace oak {
 
 const static size_t INVALID_INDEX = 0;
@@ -27,16 +25,17 @@ struct Pipeline_Id {
 
 class Renderer {
   private:
-    std::vector<std::unique_ptr<Pipeline>> pipelines;
-
   protected:
   public:
     Renderer() {};
     virtual ~Renderer() {};
 
-    const Render_Id create_renderable(Pipeline_Id pipe, const void* data, size_t sizeBytes);
-    void update_renderable(Render_Id& renderable, const void* data, size_t sizeBytes);
-    const Pipeline_Id create_pipeline(Pipeline_dsc dsc);
+    virtual const Render_Id create_renderable(Pipeline_Id pipe, const void* data,
+                                              size_t sizeBytes) = 0;
+
+    virtual void update_renderable(Render_Id& renderable, const void* data, size_t sizeBytes) = 0;
+
+    virtual const Pipeline_Id create_pipeline(Pipeline_dsc dsc) = 0;
 
     /**
      * @brief Does a simple draw to the app to test the api connection works

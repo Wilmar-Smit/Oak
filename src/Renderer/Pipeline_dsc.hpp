@@ -6,6 +6,10 @@
 #include <vector>
 namespace oak {
 
+enum class Cull_Mode { FRONT, BACK, NONE };
+enum class Draw_Topology { TRIANGLE, LINE, POINT };
+enum class Shader_Stage { FRAGMENT, VERTEX };
+
 /**
  * @brief Describes the formatting for a VAO
  */
@@ -14,13 +18,14 @@ struct Layout_dsc {
     gl::GLint components;
     gl::GLenum type = gl::GLenum::GL_FLOAT;
 };
+/**
+ * @brief Describes shader stage and location
+ */
+
 struct Shader_dsc {
-    gl::GLenum stage;
+    Shader_Stage stage;
     std::filesystem::path filepath;
 };
-
-enum class Cull_Mode { FRONT, BACK, NONE };
-enum class Draw_Topology { TRIANGLE, LINE, POINT };
 
 struct Pipeline_dsc {
     std::vector<Layout_dsc> layout_dsc;

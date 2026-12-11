@@ -1,12 +1,13 @@
 #pragma once
 
-#include "Renderer/Pipeline.hpp"
+#include <glbinding/gl/enum.h>
+#include <glbinding/gl/types.h>
 namespace oak {
 
 /**
  * @brief strict formatting for data reuse across multiple VBOs.
  */
-class GL_Pipeline : public Pipeline {
+class GL_Pipeline {
   public:
     static constexpr gl::GLuint sizeOfGLType(gl::GLenum type) {
         switch (type) {
