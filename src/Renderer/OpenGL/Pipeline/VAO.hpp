@@ -20,6 +20,7 @@ class VAO {
     static constexpr int GL_FLOAT_SIZE = sizeof(gl::GLfloat);
 
     std::vector<attr_dsc> attributes;
+    gl::GLsizei stride = 0;
 
     constexpr gl::GLuint sizeOfGLType(gl::GLenum type) {
         switch (type) {
@@ -45,9 +46,9 @@ class VAO {
     }
 
   public:
-    VAO(std::vector<attr_dsc>& dsc);
+    VAO(const std::vector<attr_dsc>& dsc);
     ~VAO();
-
     void bind();
+    void bindVBO(gl::GLuint VBO_ID);
 };
 } // namespace oak
