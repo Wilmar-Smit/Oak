@@ -2,5 +2,10 @@
 
 namespace oak {
 
-class Pipeline_dsc {};
+class Pipeline_dsc {
+
+  private:
+  public:
+  protected:
+};
 } // namespace oak
