@@ -5,7 +5,7 @@
 
 namespace oak {
 
-VBO::VBO(std::vector<float>& data) {
+VBO::VBO(const std::vector<float>& data) {
 
     gl::glGenBuffers(1, &ID);
     gl::glBindBuffer(gl::GL_ARRAY_BUFFER, ID);

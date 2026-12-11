@@ -7,7 +7,7 @@ namespace oak {
 class VBO {
 
   public:
-    VBO(std::vector<float>& data);
+    VBO(const std::vector<float>& data);
     ~VBO();
 
     /**
