@@ -3,7 +3,11 @@
 namespace oak {
 
 /**
- * @brief strict formatting for data reuse across multiple VBOs.
+ * @brief strict formatting for format reuse across multiple VBOs.
  */
-class Pipeline {};
+class Pipeline {
+  private:
+  public:
+  protected:
+};
 } // namespace oak
