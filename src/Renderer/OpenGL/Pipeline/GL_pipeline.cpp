@@ -1,7 +1,6 @@
 #include "GL_pipeline.hpp"
 #include "Renderer/OpenGL/Pipeline/VAO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
-#include <algorithm>
 #include <memory>
 
 namespace oak {

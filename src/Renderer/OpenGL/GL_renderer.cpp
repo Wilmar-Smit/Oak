@@ -31,8 +31,7 @@ const Pipeline_Id GL_Renderer::create_pipeline(const Pipeline_dsc& dsc) {
     pipelines.push_back(std::make_unique<GL_Pipeline>(dsc));
 
     return p_id;
-
-} // namespace oak
+}
 
 void GL_Renderer::draw() { SDL_GL_SwapWindow(window); }
 

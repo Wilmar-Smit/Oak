@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Renderer/OpenGL/Pipeline/GL_Shader.hpp"
 #include "Renderer/OpenGL/Pipeline/VAO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <glbinding/gl/enum.h>
@@ -41,5 +42,6 @@ class GL_Pipeline {
   protected:
     const Pipeline_dsc pipeline_dsc;
     const std::unique_ptr<VAO> vao;
+    const std::unique_ptr<GL_Shader> shader;
 };
 } // namespace oak
