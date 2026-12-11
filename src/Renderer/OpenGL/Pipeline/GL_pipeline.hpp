@@ -2,6 +2,7 @@
 
 #include "Renderer/OpenGL/Pipeline/GL_Shader.hpp"
 #include "Renderer/OpenGL/Pipeline/VAO.hpp"
+#include "Renderer/OpenGL/Pipeline/VBO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/types.h>
@@ -14,6 +15,8 @@ namespace oak {
 class GL_Pipeline {
   public:
     GL_Pipeline(const Pipeline_dsc& dsc);
+
+    void draw(const std::unique_ptr<VBO>& vbo);
 
     static constexpr gl::GLuint sizeOfGLType(gl::GLenum type) {
         switch (type) {

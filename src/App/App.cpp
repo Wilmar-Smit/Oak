@@ -32,12 +32,13 @@ expected<string, string> App::start_loop() {
 
     running = true;
     std::unique_ptr<Event> event;
+    renderer->submit_test();
     while (running) {
 
         handle_Events(event);
         // game engine
         // Renderer
-        renderer->draw();
+        renderer->render();
     }
 
     return "Exited Successfully";

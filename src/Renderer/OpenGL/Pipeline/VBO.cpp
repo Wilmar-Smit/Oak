@@ -1,11 +1,12 @@
 #include "VBO.hpp"
+#include "Renderer/Renderer.hpp"
 #include <glbinding/gl/bitfield.h>
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/functions.h>
 
 namespace oak {
 
-VBO::VBO(const void* data, size_t sizeBytes) {
+VBO::VBO(Render_Id r_id, const void* data, size_t sizeBytes) : r_id(r_id), size_Bytes(sizeBytes) {
     gl::glCreateBuffers(1, &ID);
     gl::glNamedBufferStorage(ID, sizeBytes, data, gl::BufferStorageMask::GL_NONE_BIT);
 }

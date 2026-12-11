@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Renderer/Renderer.hpp"
+#include <cstddef>
 #include <glbinding/gl/types.h>
 #include <span>
 #include <vector>
@@ -8,14 +10,14 @@ namespace oak {
 
 class VBO {
   public:
-    VBO(const void* data, size_t sizeBytes);
+    VBO(Render_Id r_id, const void* data, size_t sizeBytes);
 
     template <typename T>
-    VBO(std::span<const T> vertices)
-        : VBO(vertices.data(), static_cast<gl::GLsizeiptr>(vertices.size_bytes())) {}
+    VBO(Render_Id r_id, std::span<const T> vertices)
+        : VBO(r_id, vertices.data(), static_cast<gl::GLsizeiptr>(vertices.size_bytes())) {}
 
     template <typename T>
-    VBO(const std::vector<T>& vertices) : VBO(std::span<const T>(vertices)) {}
+    VBO(Render_Id r_id, const std::vector<T>& vertices) : VBO(r_id, std::span<const T>(vertices)) {}
 
     ~VBO();
 
@@ -26,9 +28,13 @@ class VBO {
     VBO& operator=(VBO&& other) noexcept;
 
     gl::GLuint getID() const { return ID; }
+    size_t getSizeBytes() const { return size_Bytes; }
+    const Render_Id getRenderID() const { return r_id; }
 
   private:
     gl::GLuint ID = 0;
+    Render_Id r_id;
+    size_t size_Bytes;
 };
 
 } // namespace oak

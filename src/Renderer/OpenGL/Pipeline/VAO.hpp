@@ -19,6 +19,7 @@ class VAO {
     ~VAO();
     void bind();
     void bindVBO(gl::GLuint VBO_ID);
+    gl::GLsizei getStride() const { return stride; };
 
     VAO(const VAO&) = delete;
     VAO& operator=(const VAO&) = delete;

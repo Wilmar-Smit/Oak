@@ -11,6 +11,9 @@ namespace oak {
 
 static std::string readFile(const std::filesystem::path& path) {
     std::ifstream file(path);
+    if (!file.is_open()) {
+        std::cerr << "ERROR: Could not open shader at: " << std::filesystem::absolute(path) << '\n';
+    }
     std::stringstream ss;
     ss << file.rdbuf();
     return ss.str();

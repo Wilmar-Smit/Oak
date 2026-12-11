@@ -27,8 +27,7 @@ class GL_Renderer : public Renderer {
     const Pipeline_Id create_pipeline(const Pipeline_dsc& dsc) override;
 
     virtual void submit_test() override;
-    virtual void draw_test() override;
 
-    void draw() override;
+    void render() override;
 };
 } // namespace oak

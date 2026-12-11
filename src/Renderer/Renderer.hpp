@@ -41,16 +41,11 @@ class Renderer {
     /**
      * @brief Draws each pipelines data
      */
-    virtual void draw() = 0;
+    virtual void render() = 0;
 
     /**
      * @brief submits a test pipeline
      */
-    virtual void submit_test();
-
-    /**
-     * @brief draws the test pipeline
-     */
-    virtual void draw_test();
+    virtual void submit_test() = 0;
 };
 } // namespace oak
