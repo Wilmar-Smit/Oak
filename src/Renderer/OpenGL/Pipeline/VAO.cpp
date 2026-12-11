@@ -28,4 +28,28 @@ void VAO::bind() { gl::glBindVertexArray(ID); }
 void VAO::bindVBO(gl::GLuint VBO_ID) {
     gl::glVertexArrayVertexBuffer(ID, 0, VBO_ID, 0, this->stride);
 }
+
+VAO::~VAO() {
+    if (ID != 0) {
+        gl::glDeleteVertexArrays(1, &ID);
+    }
+}
+
+VAO::VAO(VAO&& other) noexcept : ID(other.ID), stride(other.stride) {
+    other.ID = 0;
+    other.stride = 0;
+}
+
+VAO& VAO::operator=(VAO&& other) noexcept {
+    if (this != &other) {
+        if (ID != 0) {
+            gl::glDeleteVertexArrays(1, &ID);
+        }
+        ID = other.ID;
+        stride = other.stride;
+        other.ID = 0;
+        other.stride = 0;
+    }
+    return *this;
+}
 } // namespace oak

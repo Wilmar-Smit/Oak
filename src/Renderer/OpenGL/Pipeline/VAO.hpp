@@ -50,5 +50,11 @@ class VAO {
     ~VAO();
     void bind();
     void bindVBO(gl::GLuint VBO_ID);
+
+    VAO(const VAO&) = delete;
+    VAO& operator=(const VAO&) = delete;
+
+    VAO(VAO&& other) noexcept;
+    VAO& operator=(VAO&& other) noexcept;
 };
 } // namespace oak
