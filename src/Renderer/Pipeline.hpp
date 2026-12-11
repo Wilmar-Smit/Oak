@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Renderer/Pipeline_dsc.hpp"
-#include <cstddef>
 namespace oak {
 
 /**
@@ -11,7 +10,7 @@ class Pipeline {
   private:
   public:
     Pipeline(Pipeline_dsc& dsc) : pipeline(dsc) {};
-
+    virtual ~Pipeline() {};
     virtual void Submit(const void* data, const size_t& bytes) = 0;
     virtual void Draw() = 0;
 

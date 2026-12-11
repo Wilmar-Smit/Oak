@@ -2,7 +2,6 @@
 #include <glbinding/gl/bitfield.h>
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/functions.h>
-#include <vector>
 
 namespace oak {
 

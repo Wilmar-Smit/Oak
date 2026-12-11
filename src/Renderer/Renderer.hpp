@@ -1,12 +1,43 @@
 #pragma once
 
+#include "Renderer/Pipeline.hpp"
+#include "Renderer/Pipeline_dsc.hpp"
+#include <cstddef>
+#include <memory>
+#include <vector>
 namespace oak {
+
+const static size_t INVALID_INDEX = 0;
+struct Render_Id {
+
+    size_t pipeline_index = INVALID_INDEX;
+    size_t buffer_index = INVALID_INDEX;
+
+    bool isValid() const {
+        return pipeline_index != INVALID_INDEX && buffer_index != INVALID_INDEX;
+    }
+    bool operator==(const Render_Id&) const = default;
+};
+
+struct Pipeline_Id {
+    size_t id = 0;
+    bool isValid() const { return id != INVALID_INDEX; }
+    bool operator==(const Pipeline_Id&) const = default;
+};
+
 class Renderer {
   private:
+    std::vector<std::unique_ptr<Pipeline>> pipelines;
+
   protected:
   public:
     Renderer() {};
     virtual ~Renderer() {};
+
+    const Render_Id create_renderable(Pipeline_Id pipe, const void* data, size_t sizeBytes);
+    void update_renderable(Render_Id& renderable, const void* data, size_t sizeBytes);
+    const Pipeline_Id create_pipeline(Pipeline_dsc dsc);
+
     /**
      * @brief Does a simple draw to the app to test the api connection works
      */

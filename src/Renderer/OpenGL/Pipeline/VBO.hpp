@@ -1,6 +1,5 @@
 #pragma once
 
-#include <cstddef>
 #include <glbinding/gl/types.h>
 #include <span>
 #include <vector>
