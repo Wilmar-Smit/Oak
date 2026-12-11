@@ -1,16 +1,14 @@
 #include "VBO.hpp"
+#include <glbinding/gl/bitfield.h>
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/functions.h>
 #include <vector>
 
 namespace oak {
 
-VBO::VBO(const std::vector<float>& data) {
-
-    gl::glGenBuffers(1, &ID);
-    gl::glBindBuffer(gl::GL_ARRAY_BUFFER, ID);
-    gl::glBufferData(gl::GLenum::GL_ARRAY_BUFFER, data.size() * GL_FLOAT_SIZE, data.data(),
-                     gl::GL_STATIC_DRAW);
+VBO::VBO(const void* data, gl::GLsizeiptr sizeBytes) {
+    gl::glCreateBuffers(1, &ID);
+    gl::glNamedBufferStorage(ID, sizeBytes, data, gl::BufferStorageMask::GL_NONE_BIT);
 }
 
 VBO::~VBO() {

@@ -1,30 +1,35 @@
 #pragma once
 
+#include <cstddef>
 #include <glbinding/gl/types.h>
+#include <span>
 #include <vector>
+
 namespace oak {
 
 class VBO {
-
   public:
-    VBO(const std::vector<float>& data);
+    VBO(const void* data, gl::GLsizeiptr sizeBytes);
+
+    template <typename T>
+    VBO(std::span<const T> vertices)
+        : VBO(vertices.data(), static_cast<gl::GLsizeiptr>(vertices.size_bytes())) {}
+
+    template <typename T>
+    VBO(const std::vector<T>& vertices) : VBO(std::span<const T>(vertices)) {}
+
     ~VBO();
 
-    /**
-     * @brief deleted due to copy problems
-     */
     VBO(const VBO&) = delete;
-    /**
-     * @brief deleted due to copy problems
-     */
     VBO& operator=(const VBO&) = delete;
 
     VBO(VBO&& other) noexcept;
     VBO& operator=(VBO&& other) noexcept;
 
+    gl::GLuint getID() const { return ID; }
+
   private:
-    static constexpr int GL_FLOAT_SIZE = sizeof(gl::GLfloat);
-    gl::GLuint ID;
-    std::vector<gl::GLfloat> data;
+    gl::GLuint ID = 0;
 };
+
 } // namespace oak
