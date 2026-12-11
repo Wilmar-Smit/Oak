@@ -81,8 +81,9 @@ GL_Shader::GL_Shader(GL_Shader&& other) noexcept : programID(other.programID) {
 
 GL_Shader& GL_Shader::operator=(GL_Shader&& other) noexcept {
     if (this != &other) {
-        if (programID != 0)
+        if (programID != 0) {
             gl::glDeleteProgram(programID);
+        }
         programID = other.programID;
         other.programID = 0;
     }

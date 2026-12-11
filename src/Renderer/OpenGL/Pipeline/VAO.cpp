@@ -1,6 +1,5 @@
 #include "Renderer/OpenGL/Pipeline/VAO.hpp"
 #include "Renderer/OpenGL/GL_renderer.hpp"
-#include "Renderer/OpenGL/Pipeline/GL_pipeline.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <glbinding/gl/boolean.h>
 #include <glbinding/gl/enum.h>

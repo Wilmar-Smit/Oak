@@ -21,12 +21,14 @@ struct Layout_dsc {
 /**
  * @brief Describes shader stage and location
  */
-
 struct Shader_dsc {
     Shader_Stage stage;
     std::filesystem::path filepath;
 };
 
+/**
+ * @brief describes the rendering pipeline used for the pipeline
+ */
 struct Pipeline_dsc {
     std::vector<Layout_dsc> layout_dsc;
     std::vector<Shader_dsc> shader_dsc;
@@ -35,6 +37,6 @@ struct Pipeline_dsc {
     Draw_Topology draw_topology = Draw_Topology::TRIANGLE;
 
     bool depthTest = true;
-    bool blending = true;
+    bool blending = false;
 };
 } // namespace oak

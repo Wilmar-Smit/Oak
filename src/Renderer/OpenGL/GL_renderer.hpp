@@ -7,6 +7,12 @@
 #include <memory>
 #include <vector>
 namespace oak {
+
+/**
+ * @brief Renderer for opengl matching the spec of Renderer
+ *
+ *
+ */
 class GL_Renderer : public Renderer {
   private:
     SDL_Window* window = nullptr;
@@ -16,7 +22,7 @@ class GL_Renderer : public Renderer {
 
   protected:
   public:
-    GL_Renderer(SDL_Window* window);
+    explicit GL_Renderer(SDL_Window* window);
 
     /**
      * @brief creates a renderable item for refering to
@@ -37,7 +43,7 @@ class GL_Renderer : public Renderer {
      */
     const Pipeline_Id create_pipeline(const Pipeline_dsc& dsc) override;
 
-    virtual void submit_test() override;
+    void submit_test() override;
 
     /**
      * @brief renders through buffers finding their pipeline and drawing from their pipeline

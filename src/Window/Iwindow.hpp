@@ -7,6 +7,10 @@
 namespace oak {
 enum class Input_Type;
 class Renderer;
+
+/**
+ * @brief abstract class for windows
+ */
 class Iwindow {
 
   private:

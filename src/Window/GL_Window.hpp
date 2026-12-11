@@ -4,28 +4,33 @@
 #include "Window/Iwindow.hpp"
 namespace oak {
 
+/**
+ * @brief Window manager for OpenGL using SDL3
+ *
+ * @
+ */
 class GL_Window : public Iwindow {
   public:
     /**
      * @brief  creates the window within the expected provider
      */
-    virtual std::expected<bool, std::string> init_window();
+    std::expected<bool, std::string> init_window() override;
     /**
      * @brief creates the GPU resources GL
      */
-    virtual std::expected<std::unique_ptr<Renderer>, std::string> init_Renderer();
+    std::expected<std::unique_ptr<Renderer>, std::string> init_Renderer() override;
     /**
      * @brief destroys window (de-allocate memory)
      */
-    virtual void stop();
+    void stop() override;
     /**
      * @brief Shows window for loop
      */
-    virtual void start();
+    void start() override;
     /**
      * @brief Returns the current events from the window returned into Oaks adapter
      */
-    virtual std::unique_ptr<oak::Event> PollEvents();
+    std::unique_ptr<oak::Event> PollEvents() override;
 
   private:
     SDL_Window* window = nullptr;

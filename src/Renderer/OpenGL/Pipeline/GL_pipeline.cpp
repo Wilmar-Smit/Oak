@@ -13,8 +13,9 @@ GL_Pipeline::GL_Pipeline(const Pipeline_dsc& dsc)
 
 void GL_Pipeline::draw(const std::unique_ptr<VBO>& vbo) {
     gl::GLsizei vertexCount = static_cast<gl::GLsizei>(vbo->getSizeBytes() / vao->getStride());
-    if (vertexCount == 0)
+    if (vertexCount == 0) {
         return;
+    }
 
     this->shader->bind();
     this->vao->bind();

@@ -61,7 +61,6 @@ std::expected<bool, std::string> GL_Window::init_window() {
 }
 
 std::expected<std::unique_ptr<Renderer>, std::string> GL_Window::init_Renderer() {
-    // TODO use opengl renderer
     return std::unique_ptr<Renderer>(new GL_Renderer(this->window));
 }
 

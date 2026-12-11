@@ -10,11 +10,11 @@
 namespace oak {
 
 /**
- * @brief strict formatting for data reuse across multiple VBOs.
+ * @brief strict formatting for data reuse across multiple VBO s
  */
 class GL_Pipeline {
   public:
-    GL_Pipeline(const Pipeline_dsc& dsc);
+    explicit GL_Pipeline(const Pipeline_dsc& dsc);
 
     /**
      * @brief draws the vbo object (could also just use the vbo ID)

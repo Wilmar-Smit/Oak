@@ -2,15 +2,15 @@
 
 namespace oak {
 
-/**
- * @breif an event wrapper for OAK
- */
 enum class Event_Type { CLOSE, NOP, ESC };
 
+/**
+ * @brief an event wrapper for OAK
+ */
 class Event {
 
   public:
-    Event(Event_Type type);
+    explicit Event(Event_Type type);
     virtual ~Event() = default;
 
     const Event_Type type = Event_Type::NOP;

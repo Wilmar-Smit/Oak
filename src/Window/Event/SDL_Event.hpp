@@ -5,7 +5,9 @@
 union SDL_Event;
 
 namespace oak {
-
+/**
+ * @brief Event wrapper for converting SDL to Oak events
+ */
 class SDL_Event_Adapter : public Event {
   public:
     explicit SDL_Event_Adapter(SDL_Event event);
