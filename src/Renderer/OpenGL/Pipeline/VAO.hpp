@@ -9,16 +9,23 @@ class VAO {
 
   private:
     gl::GLuint ID;
-    static constexpr int GL_FLOAT_SIZE = sizeof(gl::GLfloat);
-
     std::vector<Layout_dsc> attributes;
     gl::GLsizei stride = 0;
 
   public:
     explicit VAO(const std::vector<Layout_dsc>& dsc);
     ~VAO();
+
+    /**
+     * @brief activates this vbo
+     */
     void bind();
+
+    /**
+     * @brief activates for a specific vbo
+     */
     void bindVBO(gl::GLuint VBO_ID);
+
     gl::GLsizei getStride() const { return stride; };
 
     VAO(const VAO&) = delete;

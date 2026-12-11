@@ -1,4 +1,5 @@
 #include "Renderer/OpenGL/Pipeline/VAO.hpp"
+#include "Renderer/OpenGL/GL_renderer.hpp"
 #include "Renderer/OpenGL/Pipeline/GL_pipeline.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <glbinding/gl/boolean.h>
@@ -19,7 +20,7 @@ VAO::VAO(const std::vector<Layout_dsc>& dsc) {
                                       gl::GL_FALSE, offset);
         gl::glVertexArrayAttribBinding(ID, location, 0);
 
-        offset += attribute.components * GL_Pipeline::sizeOfGLType(attribute.type);
+        offset += attribute.components * GL_Renderer::sizeOfGLType(attribute.type);
         ++location;
     }
     this->stride = static_cast<gl::GLsizei>(offset);

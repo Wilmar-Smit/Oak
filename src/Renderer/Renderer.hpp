@@ -30,12 +30,21 @@ class Renderer {
     Renderer() {};
     virtual ~Renderer() {};
 
+    /**
+     * @brief creates a render object to create a vbo
+     */
     virtual const Render_Id create_renderable(const Pipeline_Id& pipe, const void* data,
                                               size_t sizeBytes) = 0;
 
+    /**
+     * @brief updates a render object to for a vbo
+     */
     virtual void update_renderable(const Render_Id& renderable, const void* data,
                                    size_t sizeBytes) = 0;
 
+    /**
+     * @brief create a pipeline (need to create a builder that can create Pipeline descriptor)
+     */
     virtual const Pipeline_Id create_pipeline(const Pipeline_dsc& dsc) = 0;
 
     /**

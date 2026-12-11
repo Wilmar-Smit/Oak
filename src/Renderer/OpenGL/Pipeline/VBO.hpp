@@ -10,6 +10,9 @@ namespace oak {
 
 class VBO {
   public:
+    /**
+     * @brief takes in any data works with any type as long as the type is passed in
+     */
     VBO(Render_Id r_id, const void* data, size_t sizeBytes);
 
     template <typename T>

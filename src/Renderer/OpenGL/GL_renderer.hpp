@@ -18,16 +18,57 @@ class GL_Renderer : public Renderer {
   public:
     GL_Renderer(SDL_Window* window);
 
+    /**
+     * @brief creates a renderable item for refering to
+     */
     const Render_Id create_renderable(const Pipeline_Id& pipe, const void* data,
                                       size_t sizeBytes) override;
 
+    /**
+     * @brief used to update data in a VBO
+     */
     void update_renderable(const Render_Id& renderable, const void* data,
                            size_t sizeBytes) override;
 
+    /**
+     * @brief creates a new pipeline based on a descriptor
+     *
+     * @note pipelines have so many options builder pattern would be of use
+     */
     const Pipeline_Id create_pipeline(const Pipeline_dsc& dsc) override;
 
     virtual void submit_test() override;
 
+    /**
+     * @brief renders through buffers finding their pipeline and drawing from their pipeline
+     *
+     * @note quick change to make is storing buffers in ordered maps of std::vectors such that any
+     * buffers that can be rendered with one pipeline are rather than swapping between them
+     * constantly
+     */
     void render() override;
+
+    static constexpr gl::GLuint sizeOfGLType(gl::GLenum type) {
+        switch (type) {
+        case gl::GL_FLOAT:
+            return sizeof(gl::GLfloat);
+        case gl::GL_INT:
+            return sizeof(gl::GLint);
+        case gl::GL_UNSIGNED_INT:
+            return sizeof(gl::GLuint);
+        case gl::GL_SHORT:
+            return sizeof(gl::GLshort);
+        case gl::GL_UNSIGNED_SHORT:
+            return sizeof(gl::GLushort);
+        case gl::GL_BYTE:
+            return sizeof(gl::GLbyte);
+        case gl::GL_UNSIGNED_BYTE:
+            return sizeof(gl::GLubyte);
+        case gl::GL_DOUBLE:
+            return sizeof(gl::GLdouble);
+        default:
+            return 0;
+        }
+    }
 };
 } // namespace oak

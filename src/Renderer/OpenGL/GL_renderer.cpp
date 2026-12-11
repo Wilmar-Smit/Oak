@@ -7,7 +7,6 @@
 #include <glbinding/gl/bitfield.h>
 #include <glbinding/gl/functions.h>
 #include <glbinding/glbinding.h>
-#include <iostream>
 #include <memory>
 #include <vector>
 namespace oak {
@@ -42,17 +41,16 @@ const Pipeline_Id GL_Renderer::create_pipeline(const Pipeline_dsc& dsc) {
 }
 
 void GL_Renderer::render() {
-    try {
-        gl::glClear(gl::GL_COLOR_BUFFER_BIT | gl::GL_DEPTH_BUFFER_BIT);
+    gl::glClear(gl::GL_COLOR_BUFFER_BIT | gl::GL_DEPTH_BUFFER_BIT);
 
-        for (const auto& buffer : buffers) {
-            auto& pipeline = pipelines[buffer->getRenderID().pipeline_index];
-            pipeline->draw(buffer);
-        }
-    } catch (...) {
-        std::cout << "Exception thrown" << std::endl;
+    for (const auto& buffer : buffers) {
+        auto& pipeline = pipelines[buffer->getRenderID().pipeline_index];
+        pipeline->draw(buffer);
     }
+
+    SDL_GL_SwapWindow(window);
 }
+
 void GL_Renderer::submit_test() {
     Layout_dsc xy = {.components = 2};
     Layout_dsc rgb = {.components = 3};

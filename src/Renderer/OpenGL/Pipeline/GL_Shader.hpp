@@ -6,6 +6,14 @@
 
 namespace oak {
 
+/**
+ * @brief a class to handle shaders
+ *
+ * @note migrate to requesting a specific vertex and fragment shader, due to using IO this needs to
+ * be moved to using `std::expected` and  `exeptions` will be largely re-written for actual
+ * usability
+ *
+ */
 class GL_Shader {
   public:
     explicit GL_Shader(const std::vector<Shader_dsc>& stages);
