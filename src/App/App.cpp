@@ -37,7 +37,7 @@ expected<string, string> App::start_loop() {
         handle_Events(event);
         // game engine
         // Renderer
-        renderer->Draw();
+        renderer->draw();
     }
 
     return "Exited Successfully";
