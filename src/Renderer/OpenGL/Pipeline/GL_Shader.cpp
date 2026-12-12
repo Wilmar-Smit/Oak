@@ -1,4 +1,5 @@
 #include "GL_Shader.hpp"
+#include "Renderer/OpenGL/Pipeline/GL_pipeline.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <expected>
 #include <filesystem>
@@ -39,16 +40,6 @@ std::expected<std::string, std::string> GL_Shader::read_asset(const std::filesys
     return ss.str();
 }
 
-static gl::GLenum toGLStage(Shader_Stage stage) {
-    switch (stage) {
-    case Shader_Stage::VERTEX:
-        return gl::GL_VERTEX_SHADER;
-    case Shader_Stage::FRAGMENT:
-        return gl::GL_FRAGMENT_SHADER;
-    }
-    return gl::GL_NONE;
-}
-
 std::expected<gl::GLuint, std::string> GL_Shader::parse_shader(const Shader_dsc& shader_dsc) {
     auto src = read_asset(shader_dsc.filepath);
 
@@ -58,7 +49,7 @@ std::expected<gl::GLuint, std::string> GL_Shader::parse_shader(const Shader_dsc&
 
     const char* ptr = src.value().c_str();
 
-    gl::GLuint shader = gl::glCreateShader(toGLStage(shader_dsc.stage));
+    gl::GLuint shader = gl::glCreateShader(GL_Pipeline::toGLStage(shader_dsc.stage));
     gl::glShaderSource(shader, 1, &ptr, nullptr);
     gl::glCompileShader(shader);
 

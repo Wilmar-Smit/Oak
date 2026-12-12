@@ -37,10 +37,17 @@ void GL_Pipeline::draw(const std::unique_ptr<VBO>& vbo) {
         return;
     }
 
+    if (this->pipeline_dsc.cull_mode == oak::Cull_Mode::NONE) {
+        gl::glDisable(gl::GL_CULL_FACE);
+    } else {
+        gl::glEnable(gl::GL_CULL_FACE);
+        gl::glCullFace(toGLCull(this->pipeline_dsc.cull_mode));
+    }
+
     this->shader->bind();
     this->vao->bind();
     this->vao->bindVBO(vbo->getID());
 
-    gl::glDrawArrays(gl::GL_TRIANGLES, 0, vertexCount);
+    gl::glDrawArrays(GL_Pipeline::toGLTopology(this->pipeline_dsc.draw_topology), 0, vertexCount);
 }
 } // namespace oak

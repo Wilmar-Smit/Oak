@@ -6,6 +6,7 @@
 #include <SDL3/SDL.h>
 #include <expected>
 #include <glbinding/gl/bitfield.h>
+#include <glbinding/gl/enum.h>
 #include <glbinding/gl/functions.h>
 #include <glbinding/glbinding.h>
 #include <iostream>
@@ -15,8 +16,8 @@ namespace oak {
 
 GL_Renderer::GL_Renderer(SDL_Window* window) : window(window) {
     glbinding::initialize(SDL_GL_GetProcAddress);
-
     gl::glClearColor(0.1f, 0.1f, 0.12f, 1.0f);
+    gl::glFrontFace(gl::GLenum::GL_CCW);
 }
 
 std::expected<const Render_Id, std::string>
@@ -64,10 +65,15 @@ void GL_Renderer::submit_test() {
     Layout_dsc xy = {.components = 2};
     Layout_dsc rgb = {.components = 3};
 
-    Shader_dsc vert = {.stage = Shader_Stage::VERTEX, .filepath = "shader.vrt.glsl"};
+    Shader_dsc vert = {.stage = Shader_Stage::VERTEX, .filepath = "shader.vert.glsl"};
     Shader_dsc frag = {.stage = Shader_Stage::FRAGMENT, .filepath = "shader.frag.glsl"};
 
-    Pipeline_dsc dsc = {.layout_dsc = {xy, rgb}, .vertex = vert, .fragement = frag};
+    Pipeline_dsc dsc = {.layout_dsc = {xy, rgb},
+                        .vertex = vert,
+                        .fragement = frag,
+                        .cull_mode = Cull_Mode::BACK,
+                        .draw_topology = Draw_Topology::TRIANGLE};
+
     auto pipe = create_pipeline(dsc);
 
     if (!pipe.has_value()) {

@@ -4,7 +4,6 @@
 #include <expected>
 #include <glbinding/gl/types.h>
 #include <string>
-#include <vector>
 
 namespace oak {
 
