@@ -20,6 +20,7 @@ struct Layout_dsc {
 };
 /**
  * @brief Describes shader stage and location
+ * @warning filepath already has path "assets" attached
  */
 struct Shader_dsc {
     Shader_Stage stage;
@@ -31,7 +32,9 @@ struct Shader_dsc {
  */
 struct Pipeline_dsc {
     std::vector<Layout_dsc> layout_dsc;
-    std::vector<Shader_dsc> shader_dsc;
+
+    Shader_dsc vertex;
+    Shader_dsc fragement;
 
     Cull_Mode cull_mode = Cull_Mode::NONE;
     Draw_Topology draw_topology = Draw_Topology::TRIANGLE;

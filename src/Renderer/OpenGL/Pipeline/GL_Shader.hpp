@@ -1,7 +1,9 @@
 #pragma once
 
 #include "Renderer/Pipeline_dsc.hpp"
+#include <expected>
 #include <glbinding/gl/types.h>
+#include <string>
 #include <vector>
 
 namespace oak {
@@ -16,7 +18,11 @@ namespace oak {
  */
 class GL_Shader {
   public:
-    explicit GL_Shader(const std::vector<Shader_dsc>& stages);
+    static std::expected<std::unique_ptr<GL_Shader>, std::string>
+    create_shader(const Shader_dsc& vertex, const Shader_dsc& fragment);
+
+    explicit GL_Shader(const Shader_dsc& vertex, const Shader_dsc& fragment);
+
     ~GL_Shader();
 
     GL_Shader(const GL_Shader&) = delete;
@@ -30,6 +36,9 @@ class GL_Shader {
 
   private:
     gl::GLuint programID = 0;
+
+    std::expected<gl::GLuint, std::string> parse_shader(const Shader_dsc& shader_dsc);
+    std::expected<std::string, std::string> read_asset(const std::filesystem::path& path);
 };
 
 } // namespace oak

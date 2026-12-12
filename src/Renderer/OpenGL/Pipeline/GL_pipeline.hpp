@@ -4,9 +4,11 @@
 #include "Renderer/OpenGL/Pipeline/VAO.hpp"
 #include "Renderer/OpenGL/Pipeline/VBO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
+#include <expected>
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/types.h>
 #include <memory>
+#include <string>
 namespace oak {
 
 /**
@@ -14,6 +16,9 @@ namespace oak {
  */
 class GL_Pipeline {
   public:
+    static std::expected<std::unique_ptr<GL_Pipeline>, std::string>
+    create_Pipeline(const Pipeline_dsc& dsc);
+
     explicit GL_Pipeline(const Pipeline_dsc& dsc);
 
     /**
@@ -27,6 +32,6 @@ class GL_Pipeline {
   protected:
     const Pipeline_dsc pipeline_dsc;
     const std::unique_ptr<VAO> vao;
-    const std::unique_ptr<GL_Shader> shader;
+    std::unique_ptr<GL_Shader> shader;
 };
 } // namespace oak

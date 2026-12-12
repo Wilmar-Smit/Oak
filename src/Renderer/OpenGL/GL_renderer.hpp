@@ -27,8 +27,8 @@ class GL_Renderer : public Renderer {
     /**
      * @brief creates a renderable item for refering to
      */
-    const Render_Id create_renderable(const Pipeline_Id& pipe, const void* data,
-                                      size_t sizeBytes) override;
+    std::expected<const Render_Id, std::string>
+    create_renderable(const Pipeline_Id& pipe, const void* data, size_t sizeBytes) override;
 
     /**
      * @brief used to update data in a VBO
@@ -41,14 +41,16 @@ class GL_Renderer : public Renderer {
      *
      * @note pipelines have so many options builder pattern would be of use
      */
-    const Pipeline_Id create_pipeline(const Pipeline_dsc& dsc) override;
+    std::expected<const Pipeline_Id, std::string> create_pipeline(const Pipeline_dsc& dsc) override;
 
     void submit_test() override;
 
     /**
      * @brief renders through buffers finding their pipeline and drawing from their pipeline
      *
-     * @note quick change to make is storing buffers in ordered maps of std::vectors such that any
+     * @todo add option to print framerate calculate delta time etc
+     *
+     * @todo quick change to make is storing buffers in ordered maps of std::vectors such that any
      * buffers that can be rendered with one pipeline are rather than swapping between them
      * constantly
      */

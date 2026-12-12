@@ -4,9 +4,11 @@
 #include "Renderer/Pipeline_dsc.hpp"
 #include "Renderer/Renderer.hpp"
 #include <SDL3/SDL.h>
+#include <expected>
 #include <glbinding/gl/bitfield.h>
 #include <glbinding/gl/functions.h>
 #include <glbinding/glbinding.h>
+#include <iostream>
 #include <memory>
 #include <vector>
 namespace oak {
@@ -17,8 +19,8 @@ GL_Renderer::GL_Renderer(SDL_Window* window) : window(window) {
     gl::glClearColor(0.1f, 0.1f, 0.12f, 1.0f);
 }
 
-const Render_Id GL_Renderer::create_renderable(const Pipeline_Id& pipe, const void* data,
-                                               size_t sizeBytes) {
+std::expected<const Render_Id, std::string>
+GL_Renderer::create_renderable(const Pipeline_Id& pipe, const void* data, size_t sizeBytes) {
 
     Render_Id r_id = {
         .pipeline_index = pipe.index,
@@ -31,11 +33,18 @@ const Render_Id GL_Renderer::create_renderable(const Pipeline_Id& pipe, const vo
 void GL_Renderer::update_renderable(const Render_Id& renderable, const void* data,
                                     size_t sizeBytes) {}
 
-const Pipeline_Id GL_Renderer::create_pipeline(const Pipeline_dsc& dsc) {
+std::expected<const Pipeline_Id, std::string>
+GL_Renderer::create_pipeline(const Pipeline_dsc& dsc) {
 
     Pipeline_Id p_id = {.index = pipelines.size()};
 
-    pipelines.push_back(std::make_unique<GL_Pipeline>(dsc));
+    auto pipeline = GL_Pipeline::create_Pipeline(dsc);
+
+    if (!pipeline) {
+        return std::unexpected(pipeline.error());
+    }
+
+    pipelines.push_back(std::move(*pipeline));
 
     return p_id;
 }
@@ -55,11 +64,17 @@ void GL_Renderer::submit_test() {
     Layout_dsc xy = {.components = 2};
     Layout_dsc rgb = {.components = 3};
 
-    Shader_dsc vert = {.stage = Shader_Stage::VERTEX, .filepath = "assets/shader.vert.glsl"};
-    Shader_dsc frag = {.stage = Shader_Stage::FRAGMENT, .filepath = "assets/shader.frag.glsl"};
+    Shader_dsc vert = {.stage = Shader_Stage::VERTEX, .filepath = "shader.vrt.glsl"};
+    Shader_dsc frag = {.stage = Shader_Stage::FRAGMENT, .filepath = "shader.frag.glsl"};
 
-    Pipeline_dsc dsc = {.layout_dsc = {xy, rgb}, .shader_dsc = {vert, frag}};
+    Pipeline_dsc dsc = {.layout_dsc = {xy, rgb}, .vertex = vert, .fragement = frag};
     auto pipe = create_pipeline(dsc);
+
+    if (!pipe.has_value()) {
+        std::cerr << "Pipe creation has failed " << pipe.error() << std::endl;
+
+        return;
+    }
 
     // Interleaved [x, y, r, g, b] for 3 vertices (CCW winding)
     std::vector<float> vertices = {
@@ -69,7 +84,12 @@ void GL_Renderer::submit_test() {
         0.0f,  0.5f,  0.0f, 0.0f, 1.0f  // Top (Blue)
     };
 
-    create_renderable(pipe, vertices.data(), vertices.size() * sizeof(float));
+    auto renderable = create_renderable(*pipe, vertices.data(), vertices.size() * sizeof(float));
+
+    if (!renderable.has_value()) {
+        std::cerr << "Renderable creation has failed " << renderable.error();
+        return;
+    }
 }
 
 } // namespace oak

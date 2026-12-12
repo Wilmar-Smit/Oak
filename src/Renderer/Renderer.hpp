@@ -2,6 +2,7 @@
 
 #include "Renderer/Pipeline_dsc.hpp"
 #include <cstddef>
+#include <expected>
 
 namespace oak {
 
@@ -38,8 +39,8 @@ class Renderer {
     /**
      * @brief creates a render object to create a vbo
      */
-    virtual const Render_Id create_renderable(const Pipeline_Id& pipe, const void* data,
-                                              size_t sizeBytes) = 0;
+    virtual std::expected<const Render_Id, std::string>
+    create_renderable(const Pipeline_Id& pipe, const void* data, size_t sizeBytes) = 0;
 
     /**
      * @brief updates a render object to for a vbo
@@ -50,10 +51,12 @@ class Renderer {
     /**
      * @brief create a pipeline (need to create a builder that can create Pipeline descriptor)
      */
-    virtual const Pipeline_Id create_pipeline(const Pipeline_dsc& dsc) = 0;
+    virtual std::expected<const Pipeline_Id, std::string>
+    create_pipeline(const Pipeline_dsc& dsc) = 0;
 
     /**
      * @brief Draws each pipelines data
+     *
      */
     virtual void render() = 0;
 

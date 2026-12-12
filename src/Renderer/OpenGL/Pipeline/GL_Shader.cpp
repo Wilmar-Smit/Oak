@@ -1,19 +1,39 @@
 #include "GL_Shader.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
+#include <expected>
+#include <filesystem>
+#include <format>
 #include <fstream>
 #include <glbinding/gl/boolean.h>
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/functions.h>
+#include <glbinding/gl/types.h>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
+#include <string>
 
 namespace oak {
 
-static std::string readFile(const std::filesystem::path& path) {
-    std::ifstream file(path);
-    if (!file.is_open()) {
-        std::cerr << "ERROR: Could not open shader at: " << std::filesystem::absolute(path) << '\n';
+std::expected<std::unique_ptr<GL_Shader>, std::string>
+GL_Shader::create_shader(const Shader_dsc& vertex, const Shader_dsc& fragment) {
+    try {
+        return std::make_unique<GL_Shader>(vertex, fragment);
+
+    } catch (std::runtime_error err) {
+        return std::unexpected(err.what());
     }
+}
+
+std::expected<std::string, std::string> GL_Shader::read_asset(const std::filesystem::path& path) {
+    std::filesystem::path assetPath("assets");
+    std::ifstream file(assetPath / path);
+
+    if (!file.is_open()) {
+        return std::unexpected<std::string>(
+            std::format("Failed to open file {}  ", path.generic_string()));
+    }
+
     std::stringstream ss;
     ss << file.rdbuf();
     return ss.str();
@@ -29,29 +49,48 @@ static gl::GLenum toGLStage(Shader_Stage stage) {
     return gl::GL_NONE;
 }
 
-GL_Shader::GL_Shader(const std::vector<Shader_dsc>& stages) {
+std::expected<gl::GLuint, std::string> GL_Shader::parse_shader(const Shader_dsc& shader_dsc) {
+    auto src = read_asset(shader_dsc.filepath);
+
+    if (!src.has_value()) {
+        return std::unexpected(src.error());
+    }
+
+    const char* ptr = src.value().c_str();
+
+    gl::GLuint shader = gl::glCreateShader(toGLStage(shader_dsc.stage));
+    gl::glShaderSource(shader, 1, &ptr, nullptr);
+    gl::glCompileShader(shader);
+
+    gl::GLint ok = 0;
+    gl::glGetShaderiv(shader, gl::GL_COMPILE_STATUS, &ok);
+    if (!ok) {
+        char log[512];
+        gl::glGetShaderInfoLog(shader, 512, nullptr, log);
+        std::cerr << "Shader compile error (" << shader_dsc.filepath << "):\n" << log << '\n';
+    }
+
+    gl::glAttachShader(programID, shader);
+
+    return shader;
+}
+
+GL_Shader::GL_Shader(const Shader_dsc& vertex, const Shader_dsc& fragment) {
     programID = gl::glCreateProgram();
     std::vector<gl::GLuint> shaders;
 
-    for (const auto& dsc : stages) {
-        std::string src = readFile(dsc.filepath);
-        const char* ptr = src.c_str();
+    auto vertexShader = parse_shader(vertex);
+    auto fragmentShader = parse_shader(fragment);
 
-        gl::GLuint shader = gl::glCreateShader(toGLStage(dsc.stage));
-        gl::glShaderSource(shader, 1, &ptr, nullptr);
-        gl::glCompileShader(shader);
-
-        gl::GLint ok = 0;
-        gl::glGetShaderiv(shader, gl::GL_COMPILE_STATUS, &ok);
-        if (!ok) {
-            char log[512];
-            gl::glGetShaderInfoLog(shader, 512, nullptr, log);
-            std::cerr << "Shader compile error (" << dsc.filepath << "):\n" << log << '\n';
-        }
-
-        gl::glAttachShader(programID, shader);
-        shaders.push_back(shader);
+    if (!vertexShader.has_value()) {
+        throw std::runtime_error(vertexShader.error());
     }
+    if (!fragmentShader.has_value()) {
+        throw std::runtime_error(fragmentShader.error());
+    }
+
+    shaders.push_back(*vertexShader);
+    shaders.push_back(*fragmentShader);
 
     gl::glLinkProgram(programID);
 

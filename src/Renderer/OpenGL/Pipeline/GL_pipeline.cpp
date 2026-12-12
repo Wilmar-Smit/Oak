@@ -2,14 +2,34 @@
 #include "Renderer/OpenGL/Pipeline/GL_Shader.hpp"
 #include "Renderer/OpenGL/Pipeline/VAO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
+#include <expected>
 #include <glbinding/gl/functions.h>
 #include <memory>
+#include <stdexcept>
 
 namespace oak {
 
+std::expected<std::unique_ptr<GL_Pipeline>, std::string>
+GL_Pipeline::create_Pipeline(const Pipeline_dsc& dsc) {
+
+    try {
+        return std::make_unique<GL_Pipeline>(dsc);
+
+    } catch (std::runtime_error err) {
+        return std::unexpected(err.what());
+    }
+}
+
 GL_Pipeline::GL_Pipeline(const Pipeline_dsc& dsc)
-    : pipeline_dsc(dsc), vao(std::make_unique<VAO>(dsc.layout_dsc)),
-      shader(std::make_unique<GL_Shader>(dsc.shader_dsc)) {}
+    : pipeline_dsc(dsc), vao(std::make_unique<VAO>(dsc.layout_dsc)) {
+
+    auto shader_log = (GL_Shader::create_shader(dsc.vertex, dsc.fragement));
+    if (!shader_log.has_value()) {
+        throw std::runtime_error(shader_log.error());
+    }
+
+    this->shader = std::move(*shader_log);
+}
 
 void GL_Pipeline::draw(const std::unique_ptr<VBO>& vbo) {
     gl::GLsizei vertexCount = static_cast<gl::GLsizei>(vbo->getSizeBytes() / vao->getStride());
