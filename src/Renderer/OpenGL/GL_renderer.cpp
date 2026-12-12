@@ -4,6 +4,7 @@
 #include "Renderer/Pipeline_dsc.hpp"
 #include "Renderer/Renderer.hpp"
 #include <SDL3/SDL.h>
+#include <cstddef>
 #include <expected>
 #include <glbinding/gl/bitfield.h>
 #include <glbinding/gl/enum.h>
@@ -23,11 +24,19 @@ GL_Renderer::GL_Renderer(SDL_Window* window) : window(window) {
 std::expected<const Render_Id, std::string>
 GL_Renderer::create_renderable(const Pipeline_Id& pipe, const void* data, size_t sizeBytes) {
 
+    if (pipe.index >= buffers.size()) {
+        return std::unexpected(std::format("Invalid pipeline index: {}", pipe.index));
+    }
+
+    auto& pipe_buffers = buffers[pipe.index];
+
     Render_Id r_id = {
         .pipeline_index = pipe.index,
-        .buffer_index = buffers.size(),
+        .buffer_index = pipe_buffers.size(),
     };
-    buffers.push_back(std::make_unique<VBO>(r_id, data, sizeBytes));
+
+    pipe_buffers.push_back(std::make_unique<VBO>(r_id, data, sizeBytes));
+
     return r_id;
 }
 
@@ -46,6 +55,7 @@ GL_Renderer::create_pipeline(const Pipeline_dsc& dsc) {
     }
 
     pipelines.push_back(std::move(*pipeline));
+    buffers.emplace_back();
 
     return p_id;
 }
@@ -53,9 +63,13 @@ GL_Renderer::create_pipeline(const Pipeline_dsc& dsc) {
 void GL_Renderer::render() {
     gl::glClear(gl::GL_COLOR_BUFFER_BIT | gl::GL_DEPTH_BUFFER_BIT);
 
-    for (const auto& buffer : buffers) {
-        auto& pipeline = pipelines[buffer->getRenderID().pipeline_index];
-        pipeline->draw(buffer);
+    for (size_t pipe_idx = 0; pipe_idx < pipelines.size(); ++pipe_idx) {
+        const auto& vbos = buffers[pipe_idx];
+        const auto& pipeline = pipelines[pipe_idx];
+
+        for (const auto& vbo : vbos) {
+            pipeline->draw(vbo);
+        }
     }
 
     SDL_GL_SwapWindow(window);
@@ -76,9 +90,8 @@ void GL_Renderer::submit_test() {
 
     auto pipe = create_pipeline(dsc);
 
-    if (!pipe.has_value()) {
+    if (!pipe) {
         std::cerr << "Pipe creation has failed " << pipe.error() << std::endl;
-
         return;
     }
 
@@ -92,7 +105,7 @@ void GL_Renderer::submit_test() {
 
     auto renderable = create_renderable(*pipe, vertices.data(), vertices.size() * sizeof(float));
 
-    if (!renderable.has_value()) {
+    if (!renderable) {
         std::cerr << "Renderable creation has failed " << renderable.error();
         return;
     }

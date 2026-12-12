@@ -4,6 +4,7 @@
 #include "Renderer/OpenGL/Pipeline/VBO.hpp"
 #include "Renderer/Renderer.hpp"
 #include <SDL3/SDL_video.h>
+#include <cstddef>
 #include <memory>
 #include <vector>
 namespace oak {
@@ -17,7 +18,7 @@ class GL_Renderer : public Renderer {
   private:
     SDL_Window* window = nullptr;
 
-    std::vector<std::unique_ptr<VBO>> buffers;
+    std::vector<std::vector<std::unique_ptr<VBO>>> buffers;
     std::vector<std::unique_ptr<GL_Pipeline>> pipelines;
 
   protected:

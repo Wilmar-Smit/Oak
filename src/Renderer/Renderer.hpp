@@ -6,21 +6,16 @@
 
 namespace oak {
 
-const static size_t INVALID_INDEX = 0;
 struct Render_Id {
 
-    size_t pipeline_index = INVALID_INDEX;
-    size_t buffer_index = INVALID_INDEX;
+    size_t pipeline_index = 0;
+    size_t buffer_index = 0;
 
-    bool isValid() const {
-        return pipeline_index != INVALID_INDEX && buffer_index != INVALID_INDEX;
-    }
     bool operator==(const Render_Id&) const = default;
 };
 
 struct Pipeline_Id {
     size_t index = 0;
-    bool isValid() const { return index != INVALID_INDEX; }
     bool operator==(const Pipeline_Id&) const = default;
 };
 

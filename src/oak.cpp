@@ -1,6 +1,4 @@
 #include "App/App.hpp"
-#include <format>
-#include <iostream>
 
 int main() {
 
