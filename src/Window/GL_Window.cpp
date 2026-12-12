@@ -6,9 +6,11 @@
 #include "Window/Event/SDL_Event.hpp"
 #include "Window/Iwindow.hpp"
 #include <SDL3/SDL_events.h>
+#include <SDL3/SDL_hints.h>
 #include <expected>
 #include <glbinding/gl46core/gl.h>
 #include <glbinding/glbinding.h>
+#include <iostream>
 #include <memory>
 namespace oak {
 
@@ -24,6 +26,7 @@ std::expected<bool, std::string> GL_Window::init_window() {
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
     SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8);
+    SDL_SetHint(SDL_HINT_VIDEO_DRIVER, "wayland,x11");
 
     this->window = SDL_CreateWindow("Oak", this->width, this->height,
                                     SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
@@ -49,14 +52,17 @@ std::expected<bool, std::string> GL_Window::init_window() {
     }
 
     // vsync
-    SDL_GL_SetSwapInterval(1);
+    if (!SDL_GL_SetSwapInterval(1)) {
+        std::cerr << "Warning: VSync failed: " << SDL_GetError() << '\n';
+    }
 
-    glbinding::initialize(
-        [](const char* name) {
-            return reinterpret_cast<glbinding::ProcAddress>(SDL_GL_GetProcAddress(name));
-        },
-        false);
+    SDL_DisplayID display = SDL_GetDisplayForWindow(this->window);
+    const SDL_DisplayMode* mode = SDL_GetCurrentDisplayMode(display);
+    if (mode) {
+        std::cout << "Display refresh rate: " << mode->refresh_rate << " Hz\n";
+    }
 
+    std::cout << "Video driver: " << SDL_GetCurrentVideoDriver() << '\n';
     return true;
 }
 

@@ -3,6 +3,7 @@
 #include "Window/Event/Event.hpp"
 #include "Window/GL_Window.hpp"
 #include "Window/Iwindow.hpp"
+#include <chrono>
 #include <expected>
 #include <iostream>
 #include <memory>
@@ -28,12 +29,17 @@ expected<bool, string> App::init_Renderer() {
 }
 
 expected<string, string> App::start_loop() {
-    window->start();
 
-    running = true;
     std::unique_ptr<Event> event;
+    this->last_time = Clock::now();
+    double delta_time = 0;
+
+    window->start();
+    running = true;
     renderer->submit_test();
+
     while (running) {
+        delta_time = print_frame_rate();
 
         handle_Events(event);
         // game engine
@@ -92,6 +98,26 @@ int App::SDL_GL_Start() {
     std::cout << std::format("Oak Finished runtime finished {}", *runLog);
 
     return 0;
+}
+
+double App::print_frame_rate() {
+    current_time = Clock::now();
+    double dt = std::chrono::duration<double>(current_time - last_time).count();
+    last_time = current_time;
+
+    accumulated_time += dt;
+    elapsed_frames++;
+
+    if (elapsed_frames >= frames_before_report) {
+        double fps = static_cast<double>(elapsed_frames) / accumulated_time;
+        std::cout << "FPS: " << fps << " (" << (accumulated_time / elapsed_frames) * 1000.0
+                  << " ms)\n";
+        elapsed_frames = 0;
+        accumulated_time = 0.0;
+        last_time = Clock::now();
+    }
+
+    return dt;
 }
 
 } // namespace oak

@@ -2,11 +2,14 @@
 #include "Renderer/Renderer.hpp"
 #include "Window/Event/Event.hpp"
 #include "Window/Iwindow.hpp"
+#include <chrono>
+#include <cstddef>
 #include <expected>
 #include <memory>
 #include <string>
 using std::expected;
 using std::string;
+using Clock = std::chrono::steady_clock;
 namespace oak {
 
 /**
@@ -51,5 +54,12 @@ class App final {
      * @brief a configured start using SDL that will be setup again soon
      */
     int SDL_GL_Start();
+
+    double print_frame_rate();
+    size_t elapsed_frames = 0;
+    size_t frames_before_report = 180;
+    double accumulated_time = 0.0;
+    std::chrono::time_point<Clock> last_time = Clock::now();
+    std::chrono::time_point<Clock> current_time;
 };
 } // namespace oak
