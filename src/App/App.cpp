@@ -39,7 +39,7 @@ expected<string, string> App::start_loop() {
     renderer->submit_test();
 
     while (running) {
-        delta_time = print_frame_rate();
+        delta_time = fps(false);
 
         handle_Events(event);
         // game engine
@@ -100,7 +100,7 @@ int App::SDL_GL_Start() {
     return 0;
 }
 
-double App::print_frame_rate() {
+double App::fps(bool print) {
     current_time = Clock::now();
     double dt = std::chrono::duration<double>(current_time - last_time).count();
     last_time = current_time;
@@ -108,7 +108,7 @@ double App::print_frame_rate() {
     accumulated_time += dt;
     elapsed_frames++;
 
-    if (elapsed_frames >= frames_before_report) {
+    if (print && elapsed_frames >= frames_before_report) {
         double fps = static_cast<double>(elapsed_frames) / accumulated_time;
         std::cout << "FPS: " << fps << " (" << (accumulated_time / elapsed_frames) * 1000.0
                   << " ms)\n";

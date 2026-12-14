@@ -18,7 +18,15 @@ class GL_Renderer : public Renderer {
   private:
     SDL_Window* window = nullptr;
 
+    /**
+     * @brief stores VBO pointers in 2D arrays dimension 1 = pipeline index, dimension 2 = list of
+     * vbos. Cache locality is improved
+     *
+     */
     std::vector<std::vector<std::unique_ptr<VBO>>> buffers;
+    /**
+     * @brief stores pipelines in a vector for drawing, no current plans in having pipelines removed
+     */
     std::vector<std::unique_ptr<GL_Pipeline>> pipelines;
 
   protected:
@@ -49,11 +57,7 @@ class GL_Renderer : public Renderer {
     /**
      * @brief renders through buffers finding their pipeline and drawing from their pipeline
      *
-     * @todo add option to print framerate calculate delta time etc
      *
-     * @todo quick change to make is storing buffers in ordered maps of std::vectors such that any
-     * buffers that can be rendered with one pipeline are rather than swapping between them
-     * constantly
      */
     void render() override;
 

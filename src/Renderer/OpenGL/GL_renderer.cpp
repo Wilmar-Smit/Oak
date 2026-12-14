@@ -41,7 +41,20 @@ GL_Renderer::create_renderable(const Pipeline_Id& pipe, const void* data, size_t
 }
 
 void GL_Renderer::update_renderable(const Render_Id& renderable, const void* data,
-                                    size_t sizeBytes) {}
+                                    size_t sizeBytes) {
+    if (renderable.pipeline_index >= pipelines.size() ||
+        renderable.buffer_index >= buffers[renderable.pipeline_index].size()) {
+        return;
+    }
+
+    auto& vbo = buffers[renderable.pipeline_index][renderable.buffer_index];
+
+    if (!vbo) {
+        return;
+    }
+
+    vbo->update(data, sizeBytes);
+}
 
 std::expected<const Pipeline_Id, std::string>
 GL_Renderer::create_pipeline(const Pipeline_dsc& dsc) {

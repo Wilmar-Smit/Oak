@@ -15,6 +15,8 @@ class VBO {
      */
     VBO(Render_Id r_id, const void* data, size_t sizeBytes);
 
+    void update(const void* data, size_t sizeBytes);
+
     template <typename T>
     VBO(Render_Id r_id, std::span<const T> vertices)
         : VBO(r_id, vertices.data(), static_cast<gl::GLsizeiptr>(vertices.size_bytes())) {}
