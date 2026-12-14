@@ -1,0 +1,42 @@
+#include "Engine/data_packet/Data_Packet.hpp"
+#include <catch2/catch_test_macros.hpp>
+#include <catch2/matchers/catch_matchers_floating_point.hpp>
+
+TEST_CASE("Data_Packet combines float packets into contiguous memory", "[core][data_packet]") {
+    std::vector<float> xyz = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
+
+    std::vector<float> rgb = {0.1f, 0.2f, 0.3f, 0.7f, 0.8f, 0.9f};
+
+    oak::Data_Packet<float> pos_packet(xyz, 3);
+    oak::Data_Packet<float> col_packet(rgb, 3);
+
+    SECTION("interleaves xyz and rgb correctly") {
+        auto result = oak::Data_Packet<float>::combine({pos_packet, col_packet});
+
+        REQUIRE(result.size_bytes == 12 * sizeof(float));
+        REQUIRE(result.data != nullptr);
+
+        std::vector<float> expected = {1.0f, 2.0f, 3.0f, 0.1f, 0.2f, 0.3f,
+                                       4.0f, 5.0f, 6.0f, 0.7f, 0.8f, 0.9f};
+
+        for (size_t i = 0; i < expected.size(); ++i) {
+            CHECK_THAT(result.data[i], Catch::Matchers::WithinRel(expected[i]));
+        }
+    }
+
+    SECTION("handles different strides per packet") {
+        std::vector<float> uv = {0.0f, 1.0f, 1.0f, 0.0f};
+        oak::Data_Packet<float> uv_packet(uv, 2);
+
+        auto result = oak::Data_Packet<float>::combine({pos_packet, uv_packet});
+
+        REQUIRE(result.size_bytes == 10 * sizeof(float));
+        REQUIRE(result.data != nullptr);
+
+        std::vector<float> expected = {1.0f, 2.0f, 3.0f, 0.0f, 1.0f, 4.0f, 5.0f, 6.0f, 1.0f, 0.0f};
+
+        for (size_t i = 0; i < expected.size(); ++i) {
+            CHECK_THAT(result.data[i], Catch::Matchers::WithinRel(expected[i]));
+        }
+    }
+}
