@@ -5,7 +5,7 @@
 #include <vector>
 namespace oak {
 
-class Group_Node : INode {
+class Group_Node : public INode {
 
   public:
     Group_Node();

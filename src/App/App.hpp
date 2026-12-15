@@ -1,4 +1,5 @@
 #pragma once
+#include "Engine/Engine.hpp"
 #include "Renderer/Renderer.hpp"
 #include "Window/Event/Event.hpp"
 #include "Window/Iwindow.hpp"
@@ -19,7 +20,8 @@ class App final {
   private:
     // std::unique_ptr<ResourceManager> gpu_resources;
     std::unique_ptr<Iwindow> window;
-    std::unique_ptr<Renderer> renderer;
+    std::unique_ptr<Engine> engine;
+    std::shared_ptr<Renderer> renderer;
     bool running = false;
 
     /**

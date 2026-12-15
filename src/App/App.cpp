@@ -1,4 +1,5 @@
 #include "App.hpp"
+#include "Engine/Engine.hpp"
 #include "OpenGL/GL_Window.hpp"
 #include "Renderer/Renderer.hpp"
 #include "Window/Event/Event.hpp"
@@ -10,7 +11,7 @@
 
 namespace oak {
 
-App::App() {}
+App::App() : engine(std::make_unique<Engine>(renderer)) {}
 
 expected<bool, string> App::init_window(Iwindow* window) {
     this->window = std::unique_ptr<Iwindow>(window);
@@ -29,7 +30,6 @@ expected<bool, string> App::init_Renderer() {
 }
 
 expected<string, string> App::start_loop() {
-
     std::unique_ptr<Event> event;
     this->last_time = Clock::now();
     float delta_time = 0;
@@ -43,7 +43,7 @@ expected<string, string> App::start_loop() {
 
         handle_Events(event);
         // game engine
-
+        engine->run(delta_time);
         // Renderer
         renderer->render();
     }
@@ -74,7 +74,6 @@ void App::handle_Events(std::unique_ptr<Event>& event) {
 }
 
 int App::SDL_GL_Start() {
-
     auto initLog = this->init_window(new GL::GL_Window{});
 
     if (!initLog.has_value()) {
