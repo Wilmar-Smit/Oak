@@ -32,7 +32,7 @@ expected<string, string> App::start_loop() {
 
     std::unique_ptr<Event> event;
     this->last_time = Clock::now();
-    double delta_time = 0;
+    float delta_time = 0;
 
     window->start();
     running = true;
@@ -100,7 +100,7 @@ int App::SDL_GL_Start() {
     return 0;
 }
 
-double App::fps(bool print) {
+float App::fps(bool print) {
     current_time = Clock::now();
     double dt = std::chrono::duration<double>(current_time - last_time).count();
     last_time = current_time;

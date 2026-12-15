@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <memory>
 #include <vector>
-namespace oak {
+namespace oak::GL {
 
 /**
  * @brief Renderer for opengl matching the spec of Renderer
@@ -93,4 +93,4 @@ class GL_Renderer : public Renderer {
         }
     }
 };
-} // namespace oak
+} // namespace oak::GL

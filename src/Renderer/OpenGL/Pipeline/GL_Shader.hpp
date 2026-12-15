@@ -5,7 +5,7 @@
 #include <glbinding/gl/types.h>
 #include <string>
 
-namespace oak {
+namespace oak::GL {
 
 /**
  * @brief a class to handle shaders
@@ -40,4 +40,4 @@ class GL_Shader {
     std::expected<std::string, std::string> read_asset(const std::filesystem::path& path);
 };
 
-} // namespace oak
+} // namespace oak::GL

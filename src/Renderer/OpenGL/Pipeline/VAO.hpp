@@ -3,7 +3,7 @@
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/types.h>
 #include <vector>
-namespace oak {
+namespace oak::GL {
 
 class VAO {
 
@@ -34,4 +34,4 @@ class VAO {
     VAO(VAO&& other) noexcept;
     VAO& operator=(VAO&& other) noexcept;
 };
-} // namespace oak
+} // namespace oak::GL

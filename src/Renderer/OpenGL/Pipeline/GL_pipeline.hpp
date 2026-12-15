@@ -9,7 +9,7 @@
 #include <glbinding/gl/types.h>
 #include <memory>
 #include <string>
-namespace oak {
+namespace oak::GL {
 
 /**
  * @brief strict formatting for data reuse across multiple VBO s
@@ -71,4 +71,4 @@ class GL_Pipeline {
     const std::unique_ptr<VAO> vao;
     std::unique_ptr<GL_Shader> shader;
 };
-} // namespace oak
+} // namespace oak::GL

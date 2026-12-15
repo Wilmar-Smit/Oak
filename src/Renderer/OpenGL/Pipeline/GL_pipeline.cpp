@@ -7,7 +7,7 @@
 #include <memory>
 #include <stdexcept>
 
-namespace oak {
+namespace oak::GL {
 
 std::expected<std::unique_ptr<GL_Pipeline>, std::string>
 GL_Pipeline::create_Pipeline(const Pipeline_dsc& dsc) {
@@ -50,4 +50,4 @@ void GL_Pipeline::draw(const std::unique_ptr<VBO>& vbo) {
 
     gl::glDrawArrays(GL_Pipeline::toGLTopology(this->pipeline_dsc.draw_topology), 0, vertexCount);
 }
-} // namespace oak
+} // namespace oak::GL

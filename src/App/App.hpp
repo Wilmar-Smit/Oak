@@ -55,7 +55,10 @@ class App final {
      */
     int SDL_GL_Start();
 
-    double fps(bool print);
+    /**
+     * @returns delta time
+     */
+    float fps(bool print);
     size_t elapsed_frames = 0;
     size_t frames_before_report = 180;
     double accumulated_time = 0.0;

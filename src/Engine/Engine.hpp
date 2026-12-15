@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Engine/nodes/Inode.hpp"
+#include <memory>
 namespace oak {
 
 /**
@@ -22,14 +24,20 @@ namespace oak {
  * they will be template strucs
  *
  */
-
 class Engine {
+  public:
+    /**
+     * @brief should use a json struct to initialize itself
+     */
     Engine();
 
     /**
-     * runs through each node
+     * @brief runs through all nodes starting at root
      */
-    void run(double delta_time);
+    void run(float delta_time);
+
+  private:
+    std::unique_ptr<INode> root;
 };
 
 } // namespace oak

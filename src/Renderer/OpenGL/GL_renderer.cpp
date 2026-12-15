@@ -1,19 +1,18 @@
 #include "GL_renderer.hpp"
+#include "Engine/data_packet/Data_Packet.hpp"
 #include "Renderer/OpenGL/Pipeline/GL_pipeline.hpp"
 #include "Renderer/OpenGL/Pipeline/VBO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include "Renderer/Renderer.hpp"
 #include <SDL3/SDL.h>
 #include <cstddef>
-#include <expected>
 #include <glbinding/gl/bitfield.h>
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/functions.h>
 #include <glbinding/glbinding.h>
 #include <iostream>
-#include <memory>
-#include <vector>
-namespace oak {
+
+namespace oak::GL {
 
 GL_Renderer::GL_Renderer(SDL_Window* window) : window(window) {
     glbinding::initialize(SDL_GL_GetProcAddress);
@@ -87,7 +86,6 @@ void GL_Renderer::render() {
 
     SDL_GL_SwapWindow(window);
 }
-#include "Engine/data_packet/Data_Packet.hpp"
 
 void GL_Renderer::submit_test() {
     Layout_dsc xy = {.components = 2};
@@ -109,7 +107,7 @@ void GL_Renderer::submit_test() {
         return;
     }
 
-    oak::Data_Packet<float> xy_packet(
+    Data_Packet<float> xy_packet(
         {
             -0.5f, -0.5f, // Bottom-left
             0.5f, -0.5f,  // Bottom-right
@@ -117,7 +115,7 @@ void GL_Renderer::submit_test() {
         },
         xy.components);
 
-    oak::Data_Packet<float> rgb_packet(
+    Data_Packet<float> rgb_packet(
         {
             1.0f, 0.0f, 0.0f, // Red
             0.0f, 1.0f, 0.0f, // Green
@@ -125,7 +123,7 @@ void GL_Renderer::submit_test() {
         },
         rgb.components);
 
-    auto render_data = oak::Data_Packet<float>::combine({&xy_packet, &rgb_packet});
+    auto render_data = Data_Packet<float>::combine({&xy_packet, &rgb_packet});
 
     if (!render_data) {
         std::cerr << "Renderable creation has failed " << render_data.error();
@@ -140,4 +138,4 @@ void GL_Renderer::submit_test() {
     }
 }
 
-} // namespace oak
+} // namespace oak::GL

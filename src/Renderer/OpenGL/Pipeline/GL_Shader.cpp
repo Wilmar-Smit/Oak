@@ -14,7 +14,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace oak {
+namespace oak::GL {
 
 std::expected<std::unique_ptr<GL_Shader>, std::string>
 GL_Shader::create_shader(const Shader_dsc& vertex, const Shader_dsc& fragment) {
@@ -122,4 +122,4 @@ GL_Shader& GL_Shader::operator=(GL_Shader&& other) noexcept {
 
 void GL_Shader::bind() const { gl::glUseProgram(programID); }
 
-} // namespace oak
+} // namespace oak::GL

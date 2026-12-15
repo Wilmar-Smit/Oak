@@ -5,7 +5,7 @@
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/functions.h>
 #include <glbinding/gl/types.h>
-namespace oak {
+namespace oak::GL {
 
 VAO::VAO(const std::vector<Layout_dsc>& dsc) {
     gl::glCreateVertexArrays(1, &ID);
@@ -55,4 +55,4 @@ VAO& VAO::operator=(VAO&& other) noexcept {
     return *this;
 }
 
-} // namespace oak
+} // namespace oak::GL

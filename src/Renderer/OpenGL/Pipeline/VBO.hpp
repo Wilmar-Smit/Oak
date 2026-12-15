@@ -6,7 +6,7 @@
 #include <span>
 #include <vector>
 
-namespace oak {
+namespace oak::GL {
 
 class VBO {
   public:
@@ -42,4 +42,4 @@ class VBO {
     size_t size_Bytes;
 };
 
-} // namespace oak
+} // namespace oak::GL
