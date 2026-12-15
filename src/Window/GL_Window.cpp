@@ -14,7 +14,17 @@
 #include <memory>
 namespace oak {
 
-void GL_Window::stop() {}
+void GL_Window::stop() {
+    if (this->gl_context) {
+        SDL_GL_DestroyContext(this->gl_context);
+        this->gl_context = nullptr;
+    }
+
+    if (this->window) {
+        SDL_DestroyWindow(this->window);
+        this->window = nullptr;
+    }
+}
 
 void GL_Window::start() {}
 

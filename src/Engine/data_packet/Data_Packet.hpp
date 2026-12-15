@@ -3,27 +3,27 @@
 #include <cstddef>
 #include <expected>
 #include <initializer_list>
+#include <memory>
 #include <string>
+#include <utility>
 #include <vector>
+
 namespace oak {
 
 /**
  * @brief data used directly by the renderer
  */
 struct Render_Data {
-
-    void* data;
-    size_t size_bytes;
+    std::unique_ptr<std::byte[]> data = nullptr;
+    size_t size_bytes = 0;
 };
 
 /**
  * @brief data used to create render data with an O(n) method to combine sets of them based on their
  * stride
- *
  */
 template <class T>
 class Data_Packet {
-
   private:
     std::vector<T> data;
     size_t stride = 0;
@@ -32,13 +32,16 @@ class Data_Packet {
     size_t get_stride() const { return stride; }
     const std::vector<T>& get_data() const { return data; }
 
-    Data_Packet(std::vector<T> data, size_t stride) : data(data), stride(stride) {}
+    Data_Packet(std::vector<T> data, size_t stride) : data(std::move(data)), stride(stride) {}
 
     /**
      * @brief O(n) method to combine different render datas
      */
     static std::expected<Render_Data, std::string>
-    combine(std::initializer_list<Data_Packet<T>*> packets) {
+    combine(std::initializer_list<const Data_Packet<T>*> packets) {
+        if (packets.size() == 0) {
+            return std::unexpected("No data packets provided");
+        }
 
         if (check_strides(packets) == false) {
             return std::unexpected("Each data packet does not have the same number of strides");
@@ -49,7 +52,9 @@ class Data_Packet {
 
         get_size(packets, total_size, total_stride);
 
-        T* data = new T[total_size];
+        size_t size_bytes = total_size * sizeof(T);
+        auto buffer = std::make_unique<std::byte[]>(size_bytes);
+        T* data = reinterpret_cast<T*>(buffer.get());
 
         size_t offset = 0;
 
@@ -66,15 +71,15 @@ class Data_Packet {
 
             offset += packet_stride;
         }
-        return Render_Data{.data = data, .size_bytes = total_size * sizeof(T)};
+
+        return Render_Data{.data = std::move(buffer), .size_bytes = size_bytes};
     }
 
-    static void get_size(std::initializer_list<Data_Packet<T>*>& packets, size_t& size,
+    static void get_size(std::initializer_list<const Data_Packet<T>*>& packets, size_t& size,
                          size_t& total_stride) {
-
         size = 0;
         total_stride = 0;
-        for (auto& packet : packets) {
+        for (const auto& packet : packets) {
             size += packet->get_data().size();
             total_stride += packet->get_stride();
         }
@@ -84,17 +89,28 @@ class Data_Packet {
      * @brief checks that all data packets have the same number of strides
      * @return true if valid, false if invalid
      */
-    static bool check_strides(std::initializer_list<Data_Packet<T>*>& packets) {
+    static bool check_strides(std::initializer_list<const Data_Packet<T>*>& packets) {
+        if (packets.size() == 0) {
+            return false;
+        }
 
         size_t size = packets.begin()[0]->get_data().size();
         size_t stride = packets.begin()[0]->get_stride();
 
-        int expected_stride = size / stride;
-        int actual_stride = 0;
+        if (stride == 0) {
+            return false;
+        }
 
-        for (auto& packet : packets) {
+        size_t expected_stride = size / stride;
+        size_t actual_stride = 0;
+
+        for (const auto& packet : packets) {
             size = packet->get_data().size();
             stride = packet->get_stride();
+
+            if (stride == 0 || (size % stride) != 0) {
+                return false;
+            }
 
             actual_stride = size / stride;
             if (actual_stride != expected_stride) {
@@ -105,4 +121,5 @@ class Data_Packet {
         return true;
     }
 };
+
 } // namespace oak

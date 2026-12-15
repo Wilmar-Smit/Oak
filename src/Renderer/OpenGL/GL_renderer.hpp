@@ -41,7 +41,7 @@ class GL_Renderer : public Renderer {
 
     std::expected<const Render_Id, std::string> create_renderable(const Pipeline_Id& pipe,
                                                                   Render_Data& data) override {
-        return create_renderable(pipe, data.data, data.size_bytes);
+        return create_renderable(pipe, data.data.get(), data.size_bytes);
     };
 
     /**
@@ -51,7 +51,7 @@ class GL_Renderer : public Renderer {
                            size_t sizeBytes) override;
 
     void update_renderable(const Render_Id& renderable, Render_Data& data) override {
-        update_renderable(renderable, data.data, data.size_bytes);
+        update_renderable(renderable, data.data.get(), data.size_bytes);
     };
 
     /**

@@ -32,6 +32,8 @@ class GL_Window : public Iwindow {
      */
     std::unique_ptr<oak::Event> PollEvents() override;
 
+    virtual ~GL_Window() { stop(); }
+
   private:
     SDL_Window* window = nullptr;
     SDL_GLContext gl_context = nullptr;
