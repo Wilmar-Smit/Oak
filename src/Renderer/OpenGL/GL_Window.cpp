@@ -12,7 +12,7 @@
 #include <glbinding/glbinding.h>
 #include <iostream>
 #include <memory>
-namespace oak {
+namespace oak::GL {
 
 void GL_Window::stop() {
     if (this->gl_context) {
@@ -101,4 +101,4 @@ std::unique_ptr<oak::Event> GL_Window::PollEvents() {
     return std::make_unique<oak::SDL_Event_Adapter>(event);
 }
 
-} // namespace oak
+} // namespace oak::GL

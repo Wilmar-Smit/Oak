@@ -2,7 +2,7 @@
 #include "Renderer/Renderer.hpp"
 #include "SDL3/SDL_video.h"
 #include "Window/Iwindow.hpp"
-namespace oak {
+namespace oak::GL {
 
 /**
  * @brief Window manager for OpenGL using SDL3
@@ -38,4 +38,4 @@ class GL_Window : public Iwindow {
     SDL_Window* window = nullptr;
     SDL_GLContext gl_context = nullptr;
 };
-} // namespace oak
+} // namespace oak::GL
