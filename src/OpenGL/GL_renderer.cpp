@@ -1,7 +1,7 @@
 #include "GL_renderer.hpp"
 #include "Engine/data_packet/Data_Packet.hpp"
-#include "Renderer/OpenGL/Pipeline/GL_pipeline.hpp"
-#include "Renderer/OpenGL/Pipeline/VBO.hpp"
+#include "OpenGL/Pipeline/GL_pipeline.hpp"
+#include "OpenGL/Pipeline/VBO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include "Renderer/Renderer.hpp"
 #include <SDL3/SDL.h>

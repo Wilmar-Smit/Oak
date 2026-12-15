@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Renderer/OpenGL/Pipeline/GL_Shader.hpp"
-#include "Renderer/OpenGL/Pipeline/VAO.hpp"
-#include "Renderer/OpenGL/Pipeline/VBO.hpp"
+#include "OpenGL/Pipeline/GL_Shader.hpp"
+#include "OpenGL/Pipeline/VAO.hpp"
+#include "OpenGL/Pipeline/VBO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <expected>
 #include <glbinding/gl/enum.h>

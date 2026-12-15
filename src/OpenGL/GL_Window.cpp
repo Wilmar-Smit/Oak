@@ -1,5 +1,5 @@
 #include "GL_Window.hpp"
-#include "Renderer/OpenGL/GL_renderer.hpp"
+#include "OpenGL/GL_renderer.hpp"
 #include "Renderer/Renderer.hpp"
 #include "SDL3/SDL_video.h"
 #include "Window/Event/Event.hpp"

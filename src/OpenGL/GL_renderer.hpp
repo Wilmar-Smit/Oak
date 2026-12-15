@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Renderer/OpenGL/Pipeline/GL_pipeline.hpp"
-#include "Renderer/OpenGL/Pipeline/VBO.hpp"
+#include "OpenGL/Pipeline/VBO.hpp"
+#include "Pipeline/GL_pipeline.hpp"
 #include "Renderer/Renderer.hpp"
 #include <SDL3/SDL_video.h>
 #include <cstddef>

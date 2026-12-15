@@ -1,5 +1,5 @@
 #include "GL_Shader.hpp"
-#include "Renderer/OpenGL/Pipeline/GL_pipeline.hpp"
+#include "OpenGL/Pipeline/GL_pipeline.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <expected>
 #include <filesystem>

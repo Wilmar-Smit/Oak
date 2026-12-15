@@ -1,6 +1,6 @@
 #include "GL_pipeline.hpp"
-#include "Renderer/OpenGL/Pipeline/GL_Shader.hpp"
-#include "Renderer/OpenGL/Pipeline/VAO.hpp"
+#include "OpenGL/Pipeline/GL_Shader.hpp"
+#include "OpenGL/Pipeline/VAO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
 #include <expected>
 #include <glbinding/gl/functions.h>
