@@ -1,5 +1,5 @@
 #include "App.hpp"
-#include "Renderer/
+#include "OpenGL/GL_Window.hpp"
 #include "Renderer/Renderer.hpp"
 #include "Window/Event/Event.hpp"
 #include "Window/Iwindow.hpp"
@@ -75,7 +75,7 @@ void App::handle_Events(std::unique_ptr<Event>& event) {
 
 int App::SDL_GL_Start() {
 
-    auto initLog = this->init_window(new GL_Window{});
+    auto initLog = this->init_window(new GL::GL_Window{});
 
     if (!initLog.has_value()) {
         std::cout << std::format("Oak window init error {}", initLog.error());

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstring>
 #include <expected>
 #include <initializer_list>
 #include <memory>
@@ -52,9 +53,12 @@ class Data_Packet {
 
         get_size(packets, total_size, total_stride);
 
+        if (total_size == 0) {
+            return std::unexpected("Data packets are empty");
+        }
+
         size_t size_bytes = total_size * sizeof(T);
         auto buffer = std::make_unique<std::byte[]>(size_bytes);
-        T* data = reinterpret_cast<T*>(buffer.get());
 
         size_t offset = 0;
 
@@ -63,10 +67,9 @@ class Data_Packet {
             size_t num_strides = packet->get_data().size() / packet_stride;
 
             for (size_t stride = 0; stride < num_strides; ++stride) {
-                for (size_t index = 0; index < packet_stride; ++index) {
-                    data[stride * total_stride + offset + index] =
-                        packet->get_data()[stride * packet_stride + index];
-                }
+                std::memcpy(buffer.get() + (stride * total_stride + offset) * sizeof(T),
+                            packet->get_data().data() + stride * packet_stride,
+                            packet_stride * sizeof(T));
             }
 
             offset += packet_stride;
