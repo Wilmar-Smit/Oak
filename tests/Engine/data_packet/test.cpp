@@ -11,7 +11,8 @@ TEST_CASE("Data_Packet combines float packets into contiguous memory", "[core][d
     oak::Data_Packet<float> col_packet(rgb, 3);
 
     SECTION("interleaves xyz and rgb correctly") {
-        auto result = oak::Data_Packet<float>::combine({pos_packet, col_packet});
+        auto combination = oak::Data_Packet<float>::combine({&pos_packet, &col_packet});
+        auto result = *combination;
 
         REQUIRE(result.size_bytes == 12 * sizeof(float));
         REQUIRE(result.data != nullptr);
@@ -31,7 +32,8 @@ TEST_CASE("Data_Packet combines float packets into contiguous memory", "[core][d
         std::vector<float> uv = {0.0f, 1.0f, 1.0f, 0.0f};
         oak::Data_Packet<float> uv_packet(uv, 2);
 
-        auto result = oak::Data_Packet<float>::combine({pos_packet, uv_packet});
+        auto combination = oak::Data_Packet<float>::combine({&pos_packet, &uv_packet});
+        auto result = *combination;
 
         REQUIRE(result.size_bytes == 10 * sizeof(float));
         REQUIRE(result.data != nullptr);
@@ -44,5 +46,26 @@ TEST_CASE("Data_Packet combines float packets into contiguous memory", "[core][d
         }
 
         delete[] actual;
+    }
+
+    SECTION("Checks different sized strides caught correctly exact stride division ") {
+        std::vector<float> uv = {
+            0.0f,
+            1.0f,
+        };
+        oak::Data_Packet<float> uv_packet(uv, 2);
+
+        auto combination = oak::Data_Packet<float>::combine({&pos_packet, &uv_packet});
+
+        REQUIRE(!combination == true);
+    }
+
+    SECTION("Checks different sized strides caught correctly not perfect division ") {
+        std::vector<float> uv = {0.0f, 1.0f, 1.0f};
+        oak::Data_Packet<float> uv_packet(uv, 2);
+
+        auto combination = oak::Data_Packet<float>::combine({&pos_packet, &uv_packet});
+
+        REQUIRE(!combination == true);
     }
 }

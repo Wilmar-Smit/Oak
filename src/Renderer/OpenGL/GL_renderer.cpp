@@ -125,9 +125,14 @@ void GL_Renderer::submit_test() {
         },
         rgb.components);
 
-    auto render_data = oak::Data_Packet<float>::combine({xy_packet, rgb_packet});
+    auto render_data = oak::Data_Packet<float>::combine({&xy_packet, &rgb_packet});
 
-    auto renderable = create_renderable(*pipe, render_data);
+    if (!render_data) {
+        std::cerr << "Renderable creation has failed " << render_data.error();
+        return;
+    }
+
+    auto renderable = create_renderable(*pipe, *render_data);
 
     if (!renderable) {
         std::cerr << "Renderable creation has failed " << renderable.error();
