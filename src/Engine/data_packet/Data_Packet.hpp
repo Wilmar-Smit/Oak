@@ -5,10 +5,9 @@
 #include <vector>
 namespace oak {
 
-template <class T>
-struct Render_data {
+struct Render_Data {
 
-    T* data;
+    void* data;
     size_t size_bytes;
 };
 
@@ -23,16 +22,15 @@ class Data_Packet {
     size_t get_stride() const { return stride; }
     const std::vector<T>& get_data() const { return data; }
 
-    Data_Packet(std::vector<T>& data, size_t stride) : data(data), stride(stride) {}
+    Data_Packet(std::vector<T> data, size_t stride) : data(data), stride(stride) {}
 
-    static Render_data<T> combine(std::initializer_list<Data_Packet<T>> packets) {
-
+    static Render_Data combine(std::initializer_list<Data_Packet<T>> packets) {
         size_t total_size = 0;
         size_t total_stride = 0;
 
         get_size(packets, total_size, total_stride);
 
-        std::vector<T> data(total_size);
+        T* data = new T[total_size];
 
         size_t offset = 0;
 
@@ -49,8 +47,8 @@ class Data_Packet {
 
             offset += packet_stride;
         }
-        return {data.data(), total_size * sizeof(T)};
-    };
+        return {data, total_size * sizeof(T)};
+    }
 
     static void get_size(std::initializer_list<Data_Packet<T>>& packets, size_t& size,
                          size_t& total_stride) {

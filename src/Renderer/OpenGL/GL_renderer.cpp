@@ -87,6 +87,7 @@ void GL_Renderer::render() {
 
     SDL_GL_SwapWindow(window);
 }
+#include "Engine/data_packet/Data_Packet.hpp"
 
 void GL_Renderer::submit_test() {
     Layout_dsc xy = {.components = 2};
@@ -108,15 +109,25 @@ void GL_Renderer::submit_test() {
         return;
     }
 
-    // Interleaved [x, y, r, g, b] for 3 vertices (CCW winding)
-    std::vector<float> vertices = {
-        // x,     y,     r,    g,    b
-        -0.5f, -0.5f, 1.0f, 0.0f, 0.0f, // Bottom-left (Red)
-        0.5f,  -0.5f, 0.0f, 1.0f, 0.0f, // Bottom-right (Green)
-        0.0f,  0.5f,  0.0f, 0.0f, 1.0f  // Top (Blue)
-    };
+    oak::Data_Packet<float> xy_packet(
+        {
+            -0.5f, -0.5f, // Bottom-left
+            0.5f, -0.5f,  // Bottom-right
+            0.0f, 0.5f    // Top
+        },
+        xy.components);
 
-    auto renderable = create_renderable(*pipe, vertices.data(), vertices.size() * sizeof(float));
+    oak::Data_Packet<float> rgb_packet(
+        {
+            1.0f, 0.0f, 0.0f, // Red
+            0.0f, 1.0f, 0.0f, // Green
+            0.0f, 0.0f, 1.0f  // Blue
+        },
+        rgb.components);
+
+    auto render_data = oak::Data_Packet<float>::combine({xy_packet, rgb_packet});
+
+    auto renderable = create_renderable(*pipe, render_data);
 
     if (!renderable) {
         std::cerr << "Renderable creation has failed " << renderable.error();
