@@ -25,7 +25,7 @@ commit-msg:
 
 pre-push:
   commands:
-    unit-test:
+    unit-test-sanitize:
       run: just test-sanitize
     lint:
       run: just lint && just lint-guards

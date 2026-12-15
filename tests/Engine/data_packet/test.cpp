@@ -16,6 +16,8 @@ TEST_CASE("Data_Packet combines float packets into contiguous memory", "[core][d
         REQUIRE(combination.has_value());
         auto result = std::move(*combination);
 
+        int* test = new int(5);
+
         REQUIRE(result.size_bytes == 12 * sizeof(float));
         REQUIRE(result.data != nullptr);
 
