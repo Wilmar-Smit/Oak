@@ -10,8 +10,10 @@ class INode {
   public:
     INode() {};
     virtual ~INode();
-
-    virtual void pre_condition() = 0;
+    /**
+     *
+     */
+    virtual void pre_run() = 0;
     virtual void run(float delta_time) = 0;
 
   protected:
