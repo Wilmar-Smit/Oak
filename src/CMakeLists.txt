@@ -29,11 +29,13 @@ target_link_libraries(oak_lib
     PUBLIC
         glm::glm
         spdlog::spdlog
+        Vulkan::Vulkan
+        OpenGL::GL
+        glbinding::glbinding
     PRIVATE
         SDL3::SDL3
-        webgpu::webgpu
+        glfw
 )
-
 target_compile_options(oak_lib PRIVATE -Wall -Wextra -Wpedantic)
 
 # Main executable built from src/oak.cpp
@@ -41,7 +43,6 @@ add_executable(oak "${CMAKE_CURRENT_SOURCE_DIR}/oak.cpp")
 
 target_link_libraries(oak PRIVATE
     oak_lib
-    webgpu::webgpu
 )
 
 target_include_directories(oak PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")

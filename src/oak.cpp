@@ -1,21 +1,10 @@
-#include "Window/window.hpp"
-#include <iostream>
-#include <ostream>
-#include <stdexcept>
-#include <webgpu/webgpu.h>
+#include "App/App.hpp"
+
 int main() {
 
-    Oak_Window* window = nullptr;
-    try {
-        window = new Oak_Window;
-        window->start();
-    } catch (std::runtime_error e) {
-        std::cerr << e.what() << std::endl;
-    }
+    oak::App app{};
 
-    if (window) {
-        delete window;
-    }
+    return app.SDL_GL_Start();
 
     return 0;
 }
