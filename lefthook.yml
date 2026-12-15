@@ -29,5 +29,4 @@ pre-push:
       run: just test-sanitize
     lint:
       run: just lint && just lint-guards
-    doxygen:
-      run: doxygen
+

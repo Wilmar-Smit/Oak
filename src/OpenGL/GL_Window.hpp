@@ -32,7 +32,7 @@ class GL_Window : public Iwindow {
      */
     std::unique_ptr<oak::Event> PollEvents() override;
 
-    ~GL_Window() override { stop(); }
+    ~GL_Window() override { GL_Window::stop(); }
 
   private:
     SDL_Window* window = nullptr;
