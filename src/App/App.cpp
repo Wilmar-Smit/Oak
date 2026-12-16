@@ -11,7 +11,7 @@
 
 namespace oak {
 
-App::App() : engine(std::make_unique<Engine>(renderer)) {}
+App::App() {}
 
 expected<bool, string> App::init_window(Iwindow* window) {
     this->window = std::unique_ptr<Iwindow>(window);
@@ -26,6 +26,17 @@ expected<bool, string> App::init_Renderer() {
     }
 
     this->renderer = std::move(*render_init);
+    return true;
+}
+
+expected<bool, string> App::init_Engine() {
+
+    if (renderer == nullptr) {
+        return std::unexpected("Engine initiated before Renderer");
+    }
+
+    this->engine = std::make_unique<Engine>(renderer);
+
     return true;
 }
 
@@ -85,6 +96,11 @@ int App::SDL_GL_Start() {
     if (!init_Renderer.has_value()) {
         std::cout << std::format("Oak init renderer error {} ", init_Renderer.error());
         return -1;
+    }
+
+    auto init_engine = this->init_Engine();
+    if (!init_engine) {
+        std::cout << std::format("Oak init Engine error {} ", init_engine.error());
     }
 
     auto runLog = this->start_loop();

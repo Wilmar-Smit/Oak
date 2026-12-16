@@ -36,8 +36,14 @@ class App final {
     expected<bool, string> init_Renderer();
 
     /**
+     * @brief Init Engine using initialised renderer
+     */
+    expected<bool, string> init_Engine();
+
+    /**
      * @brief handles app related events, passes game related events to engine
-     * @note event is a reference passed through. Automatically will pass events through to engine
+     * @note event is a reference passed through. Automatically will pass events through to
+     * engine
      */
     void handle_Events(std::unique_ptr<Event>& event);
 

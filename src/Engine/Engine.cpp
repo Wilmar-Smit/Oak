@@ -5,5 +5,10 @@ namespace oak {
 
 Engine::Engine(std::shared_ptr<Renderer> renderer) : renderer(renderer) {}
 
-void Engine::run(float dt) {}
+void Engine::run(float dt) {
+
+    if (this->root) {
+        root->run(dt);
+    }
+}
 } // namespace oak

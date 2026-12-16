@@ -46,8 +46,8 @@ class Engine {
     void run(float delta_time);
 
   private:
-    std::unique_ptr<Group_Node> root;
-    std::shared_ptr<Renderer> renderer;
+    std::unique_ptr<Group_Node> root = nullptr;
+    std::shared_ptr<Renderer> renderer = nullptr;
 };
 
 } // namespace oak
