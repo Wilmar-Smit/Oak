@@ -37,6 +37,12 @@ void GL_Pipeline::draw(const std::unique_ptr<VBO>& vbo) {
         return;
     }
 
+    this->vao->bindVBO(vbo->getID());
+
+    gl::glDrawArrays(GL_Pipeline::toGLTopology(this->pipeline_dsc.draw_topology), 0, vertexCount);
+}
+
+void GL_Pipeline::bind() {
     if (this->pipeline_dsc.cull_mode == oak::Cull_Mode::NONE) {
         gl::glDisable(gl::GL_CULL_FACE);
     } else {
@@ -46,8 +52,5 @@ void GL_Pipeline::draw(const std::unique_ptr<VBO>& vbo) {
 
     this->shader->bind();
     this->vao->bind();
-    this->vao->bindVBO(vbo->getID());
-
-    gl::glDrawArrays(GL_Pipeline::toGLTopology(this->pipeline_dsc.draw_topology), 0, vertexCount);
 }
 } // namespace oak::GL

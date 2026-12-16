@@ -5,19 +5,32 @@
 #include <cstddef>
 #include <expected>
 #include <memory>
+#include <string>
 
 namespace oak {
 
 struct Render_Id {
 
-    size_t pipeline_index = 0;
-    size_t buffer_index = 0;
+    size_t pipeline_index = -1;
+    size_t buffer_index = -1;
     bool operator==(const Render_Id&) const = default;
 };
 
 struct Pipeline_Id {
-    size_t index = 0;
+    size_t index = -1;
     bool operator==(const Pipeline_Id&) const = default;
+};
+
+struct Pipeline_Uniform_Id {
+    size_t index = -1;
+    Pipeline_Id pipe_id;
+    bool operator==(const Pipeline_Uniform_Id&) const = default;
+};
+
+struct Renderable_Uniform_Id {
+    size_t index = -1;
+    Render_Id render_id;
+    bool operator==(const Renderable_Uniform_Id&) const = default;
 };
 
 /**

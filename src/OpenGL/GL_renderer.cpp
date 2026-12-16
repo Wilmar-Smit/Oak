@@ -103,6 +103,7 @@ void GL_Renderer::render() {
     for (size_t pipe_idx = 0; pipe_idx < pipelines.size(); ++pipe_idx) {
         const auto& vbos = buffers[pipe_idx];
         const auto& pipeline = pipelines[pipe_idx];
+        pipeline->bind();
 
         for (const auto& vbo : vbos) {
             pipeline->draw(vbo);

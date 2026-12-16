@@ -1,6 +1,7 @@
 #pragma once
 
 #include "OpenGL/Pipeline/GL_Shader.hpp"
+#include "OpenGL/Pipeline/UBO.hpp"
 #include "OpenGL/Pipeline/VAO.hpp"
 #include "OpenGL/Pipeline/VBO.hpp"
 #include "Renderer/Pipeline_dsc.hpp"
@@ -29,6 +30,8 @@ class GL_Pipeline {
      * @note add methods for triangle, line, point, wireframe, triangle_wireframe etc
      */
     void draw(const std::unique_ptr<VBO>& vbo);
+
+    void bind();
 
     static constexpr gl::GLenum toGLStage(Shader_Stage stage) {
         switch (stage) {

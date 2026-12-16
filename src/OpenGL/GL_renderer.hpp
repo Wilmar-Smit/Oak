@@ -4,14 +4,12 @@
 #include "Pipeline/GL_pipeline.hpp"
 #include "Renderer/Renderer.hpp"
 #include <SDL3/SDL_video.h>
-#include <cstddef>
 #include <memory>
 #include <vector>
 namespace oak::GL {
 
 /**
  * @brief Renderer for opengl matching the spec of Renderer
- *
  *
  */
 class GL_Renderer : public Renderer {
@@ -38,6 +36,9 @@ class GL_Renderer : public Renderer {
                            Render_Data& data) override;
 
     void delete_renderable(std::shared_ptr<Render_Id>& renderable) override;
+
+    // std::expected<std::shared_ptr<Renderable_Uniform_Id>, std::string>
+    // create_renderable_uniform(std::shared_ptr<Render_Id> r_id) override;
 
     std::expected<const Pipeline_Id, std::string> create_pipeline(const Pipeline_dsc& dsc) override;
 
