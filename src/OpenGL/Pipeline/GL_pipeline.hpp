@@ -16,6 +16,11 @@ namespace oak::GL {
  * @brief strict formatting for data reuse across multiple VBO s
  * @todo add a builder pattern constructor class or factory class for pipelines that can can manage
  * creations
+ *
+ * @details The engine is expected to own a flyweight factory of pipelines then nodes request
+ * pipelines they make use of. Renderables are different as they are per node items thus can exist
+ * with the lifetime of the node (would be fantastic to tie the lifetime of a render_id to the
+ * lifetime of a renderable)
  */
 class GL_Pipeline {
   public:
@@ -31,7 +36,13 @@ class GL_Pipeline {
      */
     void draw(const std::unique_ptr<VBO>& vbo);
 
+    /**
+     * @brief runs the gl config based on the descriptor passed in
+     */
     void bind();
+
+    void set_uniform(std::unique_ptr<UBO> ubo);
+    void bind_uniform() const;
 
     static constexpr gl::GLenum toGLStage(Shader_Stage stage) {
         switch (stage) {
@@ -71,7 +82,9 @@ class GL_Pipeline {
   private:
   protected:
     const Pipeline_dsc pipeline_dsc;
-    const std::unique_ptr<VAO> vao;
-    std::unique_ptr<GL_Shader> shader;
+    const std::unique_ptr<VAO> vao = nullptr;
+    std::unique_ptr<GL_Shader> shader = nullptr;
+
+    std::unique_ptr<UBO> pipeline_uniforms = nullptr;
 };
 } // namespace oak::GL

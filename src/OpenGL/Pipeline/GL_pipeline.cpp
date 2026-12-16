@@ -37,6 +37,8 @@ void GL_Pipeline::draw(const std::unique_ptr<VBO>& vbo) {
         return;
     }
 
+    vbo->bind_uniform();
+
     this->vao->bindVBO(vbo->getID());
 
     gl::glDrawArrays(GL_Pipeline::toGLTopology(this->pipeline_dsc.draw_topology), 0, vertexCount);
@@ -51,6 +53,17 @@ void GL_Pipeline::bind() {
     }
 
     this->shader->bind();
+    this->bind_uniform();
+
     this->vao->bind();
+}
+
+void GL_Pipeline::set_uniform(std::unique_ptr<UBO> ubo) {
+    this->pipeline_uniforms = std::move(ubo);
+}
+
+void GL_Pipeline::bind_uniform() const {
+    if (this->pipeline_uniforms)
+        this->pipeline_uniforms->bind();
 }
 } // namespace oak::GL

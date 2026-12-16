@@ -1,5 +1,6 @@
 #pragma once
 
+#include "OpenGL/Pipeline/UBO.hpp"
 #include "Renderer/Renderer.hpp"
 #include <cstddef>
 #include <glbinding/gl/types.h>
@@ -16,13 +17,11 @@ class VBO {
 
     void update(const void* data, size_t sizeBytes);
 
+    void set_uniform(std::unique_ptr<UBO> ubo);
+
+    void bind_uniform() const;
+
     ~VBO();
-
-    VBO(const VBO&) = delete;
-    VBO& operator=(const VBO&) = delete;
-
-    VBO(VBO&& other) noexcept;
-    VBO& operator=(VBO&& other) noexcept;
 
     gl::GLuint getID() const { return ID; }
     size_t getSizeBytes() const { return size_Bytes; }
@@ -35,10 +34,21 @@ class VBO {
         }
     }
 
+    VBO(const VBO&) = delete;
+    VBO& operator=(const VBO&) = delete;
+
+    VBO(VBO&& other) noexcept;
+    VBO& operator=(VBO&& other) noexcept;
+
   private:
     gl::GLuint ID = 0;
     std::shared_ptr<Render_Id> r_id;
     size_t size_Bytes;
+
+    /**
+     * @brief only bound if the vbo actually has a uniform
+     */
+    std::unique_ptr<UBO> buffer_uniform = nullptr;
 };
 
 } // namespace oak::GL

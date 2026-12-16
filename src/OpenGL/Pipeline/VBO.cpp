@@ -1,8 +1,10 @@
 #include "VBO.hpp"
+#include "OpenGL/Pipeline/UBO.hpp"
 #include "Renderer/Renderer.hpp"
 #include <glbinding/gl/bitfield.h>
 #include <glbinding/gl/enum.h>
 #include <glbinding/gl/functions.h>
+#include <memory>
 
 namespace oak::GL {
 
@@ -46,5 +48,13 @@ void VBO::update(const void* data, size_t sizeBytes) {
     }
 
     gl::glNamedBufferSubData(this->ID, 0, sizeBytes, data);
+}
+
+void VBO::set_uniform(std::unique_ptr<UBO> ubo) { this->buffer_uniform = std::move(ubo); }
+
+void VBO::bind_uniform() const {
+    if (this->buffer_uniform) {
+        this->buffer_uniform->bind();
+    }
 }
 } // namespace oak::GL

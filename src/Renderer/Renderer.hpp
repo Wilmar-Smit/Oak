@@ -21,18 +21,6 @@ struct Pipeline_Id {
     bool operator==(const Pipeline_Id&) const = default;
 };
 
-struct Pipeline_Uniform_Id {
-    size_t index = -1;
-    Pipeline_Id pipe_id;
-    bool operator==(const Pipeline_Uniform_Id&) const = default;
-};
-
-struct Renderable_Uniform_Id {
-    size_t index = -1;
-    Render_Id render_id;
-    bool operator==(const Renderable_Uniform_Id&) const = default;
-};
-
 /**
  * @brief general interface for renderers (future switch to vulkan maybe :) )
  * @details the interface the engine can interact with since no rendering details are exposed.
