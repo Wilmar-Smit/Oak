@@ -6,7 +6,8 @@
 
 namespace oak::GL {
 
-VBO::VBO(Render_Id r_id, const void* data, size_t sizeBytes) : r_id(r_id), size_Bytes(sizeBytes) {
+VBO::VBO(std::shared_ptr<Render_Id> r_id, const void* data, size_t sizeBytes)
+    : r_id(r_id), size_Bytes(sizeBytes) {
     gl::glCreateBuffers(1, &ID);
     gl::glNamedBufferStorage(ID, sizeBytes, data, gl::BufferStorageMask::GL_DYNAMIC_STORAGE_BIT);
 }

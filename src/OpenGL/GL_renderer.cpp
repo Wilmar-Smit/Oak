@@ -11,6 +11,7 @@
 #include <glbinding/gl/functions.h>
 #include <glbinding/glbinding.h>
 #include <iostream>
+#include <memory>
 
 namespace oak::GL {
 
@@ -20,39 +21,63 @@ GL_Renderer::GL_Renderer(SDL_Window* window) : window(window) {
     gl::glFrontFace(gl::GLenum::GL_CCW);
 }
 
-std::expected<const Render_Id, std::string>
-GL_Renderer::create_renderable(const Pipeline_Id& pipe, const void* data, size_t sizeBytes) {
-
+std::expected<const std::shared_ptr<Render_Id>, std::string>
+GL_Renderer::create_renderable(const Pipeline_Id& pipe, Render_Data& data) {
     if (pipe.index >= buffers.size()) {
         return std::unexpected(std::format("Invalid pipeline index: {}", pipe.index));
     }
 
     auto& pipe_buffers = buffers[pipe.index];
 
-    Render_Id r_id = {
+    std::shared_ptr<Render_Id> r_id = std::make_shared<Render_Id>(Render_Id{
         .pipeline_index = pipe.index,
         .buffer_index = pipe_buffers.size(),
-    };
+    });
 
-    pipe_buffers.push_back(std::make_unique<VBO>(r_id, data, sizeBytes));
+    pipe_buffers.push_back(std::make_unique<VBO>(r_id, data.data.get(), data.size_bytes));
 
     return r_id;
-}
+};
 
-void GL_Renderer::update_renderable(const Render_Id& renderable, const void* data,
-                                    size_t sizeBytes) {
-    if (renderable.pipeline_index >= pipelines.size() ||
-        renderable.buffer_index >= buffers[renderable.pipeline_index].size()) {
+void GL_Renderer::update_renderable(const std::shared_ptr<Render_Id>& renderable,
+                                    Render_Data& data) {
+    if (renderable->pipeline_index >= pipelines.size() ||
+        renderable->buffer_index >= buffers[renderable->pipeline_index].size()) {
         return;
     }
 
-    auto& vbo = buffers[renderable.pipeline_index][renderable.buffer_index];
+    auto& vbo = buffers[renderable->pipeline_index][renderable->buffer_index];
 
     if (!vbo) {
         return;
     }
 
-    vbo->update(data, sizeBytes);
+    vbo->update(data.data.get(), data.size_bytes);
+};
+
+void GL_Renderer::delete_renderable(std::shared_ptr<Render_Id>& renderable) {
+    if (!renderable) {
+        return;
+    }
+
+    if (renderable->pipeline_index >= pipelines.size() ||
+        renderable->buffer_index >= buffers[renderable->pipeline_index].size()) {
+        return;
+    }
+
+    auto& buffer_arr = buffers[renderable->pipeline_index];
+    auto& last_vbo = buffer_arr[buffer_arr.size() - 1];
+    auto& del_vbo = buffer_arr[renderable->buffer_index];
+
+    if (last_vbo != nullptr && last_vbo != del_vbo) {
+        last_vbo->updateRenderID(renderable);
+        del_vbo = std::move(last_vbo);
+    }
+
+    buffer_arr.pop_back();
+
+    renderable->pipeline_index = static_cast<size_t>(-1);
+    renderable->buffer_index = static_cast<size_t>(-1);
 }
 
 std::expected<const Pipeline_Id, std::string>

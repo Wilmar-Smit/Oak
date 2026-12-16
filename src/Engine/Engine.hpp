@@ -45,6 +45,18 @@ class Engine {
      */
     void run(float delta_time);
 
+    /**
+     * @brief a method to add a renderable to the renderer
+     */
+
+    /**
+     * @brief a method to update a vbo memory
+     */
+
+    /**
+     * @brief a method to remvoe a renderable from the rendernig pool
+     */
+
   private:
     std::unique_ptr<Group_Node> root = nullptr;
     std::shared_ptr<Renderer> renderer = nullptr;

@@ -3,8 +3,7 @@
 #include "Renderer/Renderer.hpp"
 #include <cstddef>
 #include <glbinding/gl/types.h>
-#include <span>
-#include <vector>
+#include <memory>
 
 namespace oak::GL {
 
@@ -13,16 +12,9 @@ class VBO {
     /**
      * @brief takes in any data works with any type as long as the type is passed in
      */
-    VBO(Render_Id r_id, const void* data, size_t sizeBytes);
+    VBO(std::shared_ptr<Render_Id> r_id, const void* data, size_t sizeBytes);
 
     void update(const void* data, size_t sizeBytes);
-
-    template <typename T>
-    VBO(Render_Id r_id, std::span<const T> vertices)
-        : VBO(r_id, vertices.data(), static_cast<gl::GLsizeiptr>(vertices.size_bytes())) {}
-
-    template <typename T>
-    VBO(Render_Id r_id, const std::vector<T>& vertices) : VBO(r_id, std::span<const T>(vertices)) {}
 
     ~VBO();
 
@@ -34,11 +26,18 @@ class VBO {
 
     gl::GLuint getID() const { return ID; }
     size_t getSizeBytes() const { return size_Bytes; }
-    const Render_Id getRenderID() const { return r_id; }
+
+    const std::shared_ptr<Render_Id> getRenderID() const { return r_id; }
+
+    void updateRenderID(const std::shared_ptr<Render_Id>& new_id) {
+        if (r_id && new_id) {
+            *r_id = *new_id;
+        }
+    }
 
   private:
     gl::GLuint ID = 0;
-    Render_Id r_id;
+    std::shared_ptr<Render_Id> r_id;
     size_t size_Bytes;
 };
 

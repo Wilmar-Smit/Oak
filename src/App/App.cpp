@@ -19,6 +19,11 @@ expected<bool, string> App::init_window(Iwindow* window) {
 }
 
 expected<bool, string> App::init_Renderer() {
+
+    if (window == nullptr) {
+        return std::unexpected("Render initiated before window");
+    }
+
     auto render_init = window->init_Renderer();
 
     if (!render_init.has_value()) {

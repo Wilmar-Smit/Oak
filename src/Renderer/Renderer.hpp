@@ -4,6 +4,7 @@
 #include "Renderer/Pipeline_dsc.hpp"
 #include <cstddef>
 #include <expected>
+#include <memory>
 
 namespace oak {
 
@@ -11,7 +12,6 @@ struct Render_Id {
 
     size_t pipeline_index = 0;
     size_t buffer_index = 0;
-
     bool operator==(const Render_Id&) const = default;
 };
 
@@ -35,18 +35,19 @@ class Renderer {
     /**
      * @brief creates a render object to create a vbo
      */
-    virtual std::expected<const Render_Id, std::string>
-    create_renderable(const Pipeline_Id& pipe, const void* data, size_t sizeBytes) = 0;
-    virtual std::expected<const Render_Id, std::string> create_renderable(const Pipeline_Id& pipe,
-                                                                          Render_Data& data) = 0;
+    virtual std::expected<const std::shared_ptr<Render_Id>, std::string>
+    create_renderable(const Pipeline_Id& pipe, Render_Data& data) = 0;
 
     /**
      * @brief updates a render object to for a vbo
      */
-    virtual void update_renderable(const Render_Id& renderable, const void* data,
-                                   size_t sizeBytes) = 0;
+    virtual void update_renderable(const std::shared_ptr<Render_Id>& renderable,
+                                   Render_Data& data) = 0;
 
-    virtual void update_renderable(const Render_Id& renderable, Render_Data& data) = 0;
+    /**
+     * @brief delete a render object using the id
+     */
+    virtual void delete_renderable(std::shared_ptr<Render_Id>& renderable) = 0;
 
     /**
      * @brief create a pipeline (need to create a builder that can create Pipeline descriptor)
