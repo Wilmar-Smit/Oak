@@ -14,6 +14,7 @@ namespace oak::GL {
 /**
  * @brief Renderer for opengl matching the spec of Renderer
  *
+ * @todo add logging for draw calls etc
  */
 class GL_Renderer : public Renderer {
 

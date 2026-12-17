@@ -181,6 +181,7 @@ void GL_Renderer::submit_test() {
     }
 
     int width = 800, height = 600;
+
     SDL_GetWindowSize(window, &width, &height);
     float aspect = (height > 0) ? (static_cast<float>(width) / static_cast<float>(height)) : 1.0f;
 
@@ -226,11 +227,12 @@ void GL_Renderer::submit_test() {
         return;
     }
 
-    ObjectUBO obj_ubo{.model = glm::mat4(1.0f)};
+    glm::mat4 model =
+        glm::rotate(glm::mat4(1.0f), glm::radians(180.0f), glm::vec3(0.0f, 0.0f, 1.0f));
 
+    ObjectUBO obj_ubo{.model = model};
     Render_Data obj_data{.data = std::make_unique<std::byte[]>(sizeof(ObjectUBO)),
                          .size_bytes = sizeof(ObjectUBO)};
-
     std::memcpy(obj_data.data.get(), &obj_ubo, sizeof(ObjectUBO));
 
     if (auto res = set_renderable_uniform(*renderable, obj_data); !res) {

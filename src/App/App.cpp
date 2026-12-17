@@ -1,7 +1,6 @@
 #include "App.hpp"
 #include "Engine/Engine.hpp"
 #include "OpenGL/GL_Window.hpp"
-#include "Renderer/Renderer.hpp"
 #include "Window/Event/Event.hpp"
 #include "Window/Iwindow.hpp"
 #include <chrono>
@@ -55,7 +54,7 @@ expected<string, string> App::start_loop() {
     renderer->submit_test();
 
     while (running) {
-        delta_time = fps(false);
+        delta_time = fps(true);
 
         handle_Events(event);
         // game engine

@@ -24,7 +24,7 @@ class Iwindow {
      */
     virtual std::expected<bool, std::string> init_window() = 0;
     /**
-     * @brief creates the GPU resources (WEGPU)
+     * @brief creates the Renderer
      */
     virtual std::expected<std::unique_ptr<Renderer>, std::string> init_Renderer() = 0;
     /**
@@ -43,5 +43,10 @@ class Iwindow {
     Iwindow() {};
 
     virtual ~Iwindow() {};
+
+    void get_dim(int& width, int& height) {
+        width = this->width;
+        height = this->height;
+    };
 };
 } // namespace oak
