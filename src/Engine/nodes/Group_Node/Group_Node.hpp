@@ -21,9 +21,9 @@ class Group_Node : public INode {
     /**
      * @brief runs per frame and has delta_time passed through
      *
-     * @param delta_time  a float used to limit simulation to the time before frames
+     * @param ctx  an engine link for render submitting etc
      */
-    void run(float delta_time) override;
+    void run(const Engine_Context& ctx) override;
     /**
      * @brief method to add a node to nodes vector
      *

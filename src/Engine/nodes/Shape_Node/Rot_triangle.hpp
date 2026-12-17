@@ -24,13 +24,13 @@ class Rotating_Triangle : public INode {
      * @brief submit triangle data to the renderer
      * @todo when engine communication exists
      */
-    virtual void pre_run();
+    void pre_run() override;
 
     /**
      * @brief rotate the co_ords and submit to renderer
      * @todo when engine communication exists
      */
-    virtual void run(float delta_time);
+    void run(const Engine_Context& ctx) override;
 
   protected:
 };

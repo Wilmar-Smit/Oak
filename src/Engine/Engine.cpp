@@ -7,8 +7,10 @@ Engine::Engine(std::shared_ptr<Renderer> renderer) : renderer(renderer) {}
 
 void Engine::run(float dt) {
 
+    this->engine_context.delta_time = dt;
+
     if (this->root) {
-        root->run(dt);
+        root->run(engine_context);
     }
 }
 } // namespace oak

@@ -13,7 +13,7 @@ namespace oak {
 class Render_Command {
   public:
     Render_Command() = default;
-    ~Render_Command() = default;
+    virtual ~Render_Command() = default;
 
     virtual void execute(Renderer& renderer) = 0;
 };
