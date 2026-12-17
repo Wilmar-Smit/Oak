@@ -35,6 +35,7 @@ class Data_Packet {
 
     Data_Packet(std::vector<T> data, size_t stride) : data(std::move(data)), stride(stride) {}
 
+    Data_Packet(size_t stride) : stride(stride) {};
     /**
      * @brief O(n) method to combine different render datas
      */

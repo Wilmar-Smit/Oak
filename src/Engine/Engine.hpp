@@ -2,18 +2,22 @@
 
 #include "Engine/Render_Command/Render_Command.hpp"
 #include "Engine/Resources/Pipeline_Manager/Pipeline_Manager.hpp"
-#include "Engine/nodes/Group_Node/Group_Node.hpp"
+#include "Engine/nodes/Inode.hpp"
+#include "Engine/nodes/Shape_Node/Rot_triangle.hpp"
 #include "Renderer/Renderer.hpp"
 #include "readerwriterqueue.h"
 #include <memory>
+#include <queue>
 
 using Render_Queue = moodycamel::ReaderWriterQueue<std::unique_ptr<oak::Render_Command>>;
-
+using Init_Queue = std::queue<std::shared_ptr<oak::INode>>;
 namespace oak {
 
 struct Engine_Context {
     float delta_time;
-    Render_Queue renderQueue{1024};
+    Pipeline_Manager pipeline_manager;
+    Render_Queue render_queue{1024};
+    Init_Queue init_queue{};
 };
 
 /**
@@ -25,6 +29,9 @@ struct Engine_Context {
  * both will likely use a special command object called a render command that stores data to do
  * something with the renderer, requiring the engine to pass through a reference of the renderer to
  * the command to execute the add / update / remove  call.
+ *
+ * @todo add a method for having nodes initialized. This will be a specific queue in the renderer
+ * where the pre_run function is run on each
  */
 class Engine {
   public:
@@ -39,10 +46,8 @@ class Engine {
     void run(float delta_time);
 
   private:
-    std::unique_ptr<Group_Node> root = nullptr;
+    std::unique_ptr<Rotating_Triangle> root = nullptr;
     std::shared_ptr<Renderer> renderer = nullptr;
-    std::unique_ptr<Pipeline_Manager> pipeline_manager;
-
     Engine_Context engine_context;
 };
 
