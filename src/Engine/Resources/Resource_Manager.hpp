@@ -10,6 +10,11 @@ namespace oak {
 /**
  * @brief a templatized resource manager uses string keys to store the template data in a shared
  * pointer
+ *
+ * @warning always look for a resource first before inserting inserting deletes the allocated
+ * resource
+ *
+ * @todo check if rather having the insert return the raw pointer if it already exists as the error
  */
 
 template <class Resource_Type>
@@ -17,11 +22,11 @@ class Resource_Manager {
     using Resource = std::shared_ptr<Resource_Type>;
 
   public:
-    Resource_Manager();
+    Resource_Manager() {};
     /**
      * @brief fetches a resource does not create and entry if it does not exist
      */
-    std::optional<Resource> fetch(std::string key) {
+    std::optional<Resource> fetch(const std::string key) {
 
         auto it = resource_list.find(key);
         if (it == resource_list.end()) {
@@ -32,19 +37,18 @@ class Resource_Manager {
     }
 
     /**
-     * @brief fetches a resource if it exisits, creates empty slot if it does not exist
+     * @brief Fetches a resource if it exists; otherwise inserts the provided resource.
      *
-     * @returns Existing resource or a nullpointer resource that will be stored within the resource
-     * manager
+     * @returns The existing resource (expected) or the newly inserted resource (unexpected).
      */
-    std::expected<Resource, Resource> fetch_or_insert(std::string key) {
+    std::expected<Resource, std::string> insert(const std::string& key, Resource_Type* resource) {
         auto it = resource_list.find(key);
-
         if (it == resource_list.end()) {
-            resource_list.insert(key, nullptr);
-            return std::unexpected(resource_list[key]);
-        } else {
+            auto [it, inserted] = resource_list.try_emplace(key, Resource(resource));
             return it->second;
+        } else {
+            delete resource;
+            return std::unexpected("Resource already existed and was thus deleted ");
         }
     }
 
