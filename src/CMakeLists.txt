@@ -33,7 +33,7 @@ target_link_libraries(oak_lib
         OpenGL::GL
         glbinding::glbinding
         Taskflow::Taskflow
-        concurrentqueue::concurrentqueue
+        concurrentqueue
         readerwriterqueue::readerwriterqueue
     PRIVATE
         SDL3::SDL3

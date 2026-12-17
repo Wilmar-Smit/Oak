@@ -62,7 +62,6 @@
             glbinding
             mesa-demos
             taskflow
-            concurrentqueue
             readerwriterqueue
           ]
           ++ runtimeLibs;
