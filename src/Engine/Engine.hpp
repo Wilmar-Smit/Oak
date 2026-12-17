@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Engine/Resources/Pipeline_Manager/Pipeline_Manager.hpp"
 #include "Engine/nodes/Group_Node/Group_Node.hpp"
 #include "Renderer/Renderer.hpp"
 #include <memory>
@@ -60,6 +61,8 @@ class Engine {
   private:
     std::unique_ptr<Group_Node> root = nullptr;
     std::shared_ptr<Renderer> renderer = nullptr;
+
+    std::unique_ptr<Pipeline_Manager> pipeline_manager;
 };
 
 } // namespace oak
