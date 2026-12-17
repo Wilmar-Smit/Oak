@@ -55,13 +55,15 @@
             glm
             catch2_3
             zlib
-            vulkan-validation-layers
             vulkan-tools
             shaderc
             vulkan-utility-libraries
             libglvnd.dev
             glbinding
             mesa-demos
+            taskflow
+            concurrentqueue
+            readerwriterqueue
           ]
           ++ runtimeLibs;
 

@@ -32,6 +32,9 @@ target_link_libraries(oak_lib
         Vulkan::Vulkan
         OpenGL::GL
         glbinding::glbinding
+        Taskflow::Taskflow
+        concurrentqueue::concurrentqueue
+        readerwriterqueue::readerwriterqueue
     PRIVATE
         SDL3::SDL3
         glfw

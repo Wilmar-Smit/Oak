@@ -61,7 +61,6 @@ class Engine {
   private:
     std::unique_ptr<Group_Node> root = nullptr;
     std::shared_ptr<Renderer> renderer = nullptr;
-
     std::unique_ptr<Pipeline_Manager> pipeline_manager;
 };
 
