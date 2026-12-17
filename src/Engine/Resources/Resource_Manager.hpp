@@ -40,16 +40,30 @@ class Resource_Manager {
      * @brief Fetches a resource if it exists; otherwise inserts the provided resource.
      *
      * @returns The existing resource (expected) or the newly inserted resource (unexpected).
+     * @warning does not delete the resource provided as a pointer
      */
     std::expected<Resource, std::string> insert(const std::string& key, Resource_Type* resource) {
-        auto it = resource_list.find(key);
-        if (it == resource_list.end()) {
-            auto [it, inserted] = resource_list.try_emplace(key, Resource(resource));
-            return it->second;
-        } else {
-            delete resource;
-            return std::unexpected("Resource already existed and was thus deleted ");
+        if (!resource) {
+            return std::unexpected("Cannot insert a null resource pointer");
         }
+
+        if (resource_list.find(key) != resource_list.end()) {
+            return std::unexpected("Resource already existed; caller still owns raw pointer");
+        }
+
+        auto [it, inserted] = resource_list.emplace(key, Resource(resource));
+        return it->second;
+    }
+
+    /**
+     * @brief Inserts and moves the existing resource.
+     *
+     * @warning overwrites existing resource not safe to change mid execution others will have
+     * outdated resources
+     */
+    Resource insert_overwrite(const std::string& key, Resource resource) {
+        auto [new_it, inserted] = resource_list.insert_or_assign(key, std::move(resource));
+        return new_it->second;
     }
 
   protected:
