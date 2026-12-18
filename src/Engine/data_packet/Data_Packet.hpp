@@ -15,10 +15,9 @@ namespace oak {
  * @brief data used directly by the renderer
  */
 struct Render_Data {
-    std::unique_ptr<std::byte[]> data = nullptr;
+    std::shared_ptr<std::byte[]> data;
     size_t size_bytes = 0;
 };
-
 /**
  * @brief data used to create render data with an O(n) method to combine sets of them based on their
  * stride
@@ -59,7 +58,7 @@ class Data_Packet {
         }
 
         size_t size_bytes = total_size * sizeof(T);
-        auto buffer = std::make_unique<std::byte[]>(size_bytes);
+        auto buffer = std::make_shared<std::byte[]>(size_bytes);
 
         size_t offset = 0;
 
@@ -76,7 +75,7 @@ class Data_Packet {
             offset += packet_stride;
         }
 
-        return Render_Data{.data = std::move(buffer), .size_bytes = size_bytes};
+        return Render_Data{.data = buffer, .size_bytes = size_bytes};
     }
 
     static void get_size(std::initializer_list<const Data_Packet<T>*>& packets, size_t& size,

@@ -1,5 +1,6 @@
 #include "App.hpp"
 #include "Engine/Engine.hpp"
+#include "Engine/nodes/Shape_Node/Rot_triangle.hpp"
 #include "OpenGL/GL_Window.hpp"
 #include "Window/Event/Event.hpp"
 #include "Window/Iwindow.hpp"
@@ -51,9 +52,11 @@ expected<string, string> App::start_loop() {
 
     window->start();
     running = true;
-    renderer->submit_test();
+
+    this->engine->set_root(new Rotating_Triangle());
 
     while (running) {
+        engine->run_render_commands();
         delta_time = fps(true);
 
         handle_Events(event);

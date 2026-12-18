@@ -10,15 +10,15 @@ class INode {
   private:
   public:
     INode() {};
-    virtual ~INode();
+    virtual ~INode() = default;
     /**
      * @brief used specifically to initialize render_ids and pipeline_ids and other data
      */
-    virtual void pre_run(const Engine_Context& ctx) = 0;
+    virtual void pre_run(Engine_Context& ctx) = 0;
     /**
      * @brief called per frame
      */
-    virtual void run(const Engine_Context& ctx) = 0;
+    virtual void run(Engine_Context& ctx) = 0;
 
   protected:
 };

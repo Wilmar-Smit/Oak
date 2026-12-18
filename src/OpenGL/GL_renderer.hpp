@@ -15,6 +15,7 @@ namespace oak::GL {
  * @brief Renderer for opengl matching the spec of Renderer
  *
  * @todo add logging for draw calls etc
+ * @todo make it more strict in checking pipeline following
  */
 class GL_Renderer : public Renderer {
 
