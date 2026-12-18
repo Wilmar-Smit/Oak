@@ -55,7 +55,7 @@ class Engine {
 
     void set_root(INode* node) {
         this->root = std::shared_ptr<INode>(node);
-        this->root->pre_run(this->engine_context);
+        this->root->setup(this->engine_context);
     };
 
   private:

@@ -15,8 +15,13 @@ namespace oak {
  * @brief data used directly by the renderer
  */
 struct Render_Data {
-    std::shared_ptr<std::byte[]> data = nullptr;
+    std::shared_ptr<void> data;
     size_t size_bytes = 0;
+
+    template <typename T>
+    static Render_Data create(T value) {
+        return {std::make_shared<T>(std::move(value)), sizeof(T)};
+    }
 };
 /**
  * @brief data used to create render data with an O(n) method to combine sets of them based on their

@@ -160,7 +160,6 @@ std::expected<VBO*, std::string> GL_Renderer::get_VBO(std::shared_ptr<Render_Id>
 
     return buffers[r_id->pipeline_index][r_id->buffer_index].get();
 }
-
 void GL_Renderer::submit_test() {
     Layout_dsc xy = {.components = 2};
     Layout_dsc rgb = {.components = 3};
@@ -190,9 +189,7 @@ void GL_Renderer::submit_test() {
                                  glm::vec3(0.0f, 1.0f, 0.0f));
 
     CameraUBO cam_ubo{.view_proj = projection * view};
-    Render_Data cam_data{.data = std::make_unique<std::byte[]>(sizeof(CameraUBO)),
-                         .size_bytes = sizeof(CameraUBO)};
-    std::memcpy(cam_data.data.get(), &cam_ubo, sizeof(CameraUBO));
+    Render_Data cam_data = Render_Data::create(cam_ubo);
 
     if (auto res = set_pipeline_uniform(*pipe, cam_data); !res) {
         std::cerr << "Pipeline uniform failed: " << res.error() << std::endl;
@@ -231,15 +228,11 @@ void GL_Renderer::submit_test() {
         glm::rotate(glm::mat4(1.0f), glm::radians(180.0f), glm::vec3(0.0f, 0.0f, 1.0f));
 
     ObjectUBO obj_ubo{.model = model};
-
-    Render_Data obj_data{.data = std::make_unique<std::byte[]>(sizeof(ObjectUBO)),
-                         .size_bytes = sizeof(ObjectUBO)};
-    std::memcpy(obj_data.data.get(), &obj_ubo, sizeof(ObjectUBO));
+    Render_Data obj_data = Render_Data::create(obj_ubo);
 
     if (auto res = set_renderable_uniform(*renderable, obj_data); !res) {
         std::cerr << "Renderable uniform failed: " << res.error() << std::endl;
         return;
     }
 }
-
 } // namespace oak::GL

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <memory>
+#include <vector>
 namespace oak {
 struct Engine_Context;
 
@@ -14,12 +16,22 @@ class INode {
     /**
      * @brief used specifically to initialize render_ids and pipeline_ids and other data
      */
-    virtual void pre_run(Engine_Context& ctx) = 0;
+    virtual void setup(Engine_Context& ctx) = 0;
     /**
      * @brief called per frame
      */
-    virtual void run(Engine_Context& ctx) = 0;
+    virtual void update_self(Engine_Context& ctx) = 0;
+
+    void update(Engine_Context& ctx) {
+
+        update_self(ctx);
+
+        for (auto& node : nodes) {
+            node->update(ctx);
+        }
+    }
 
   protected:
+    std::vector<std::shared_ptr<INode>> nodes;
 };
 } // namespace oak

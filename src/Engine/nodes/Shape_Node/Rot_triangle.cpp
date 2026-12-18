@@ -17,35 +17,40 @@ Rotating_Triangle::Rotating_Triangle()
       render_data(std::make_shared<Render_Data>()), uniform_data(std::make_shared<Render_Data>()) {
 
     glm::mat4 model = glm::rotate(glm::mat4(1.0f), glm::radians(0.0f), glm::vec3(0.0f, 0.0f, 1.0f));
-
     this->model_mat = model;
 
     ObjectUBO obj_ubo{.model = model};
 
-    Render_Data obj_data{.data = std::make_unique<std::byte[]>(sizeof(ObjectUBO)),
-                         .size_bytes = sizeof(ObjectUBO)};
-    std::memcpy(obj_data.data.get(), &obj_ubo, sizeof(ObjectUBO));
-
-    *this->uniform_data = obj_data;
+    *this->uniform_data = Render_Data::create(obj_ubo);
 }
 Rotating_Triangle::~Rotating_Triangle() {}
 
-void Rotating_Triangle::pre_run(Engine_Context& ctx) {
-    Layout_dsc xy = {.components = 2};
-    Layout_dsc rgb = {.components = 3};
+void Rotating_Triangle::setup(Engine_Context& ctx) {
+    const std::string pipeline_key = "ROT_TRIANGLE";
+    auto fetch_pipeline = ctx.pipeline_manager.fetch(pipeline_key);
 
-    Shader_dsc vert = {.stage = Shader_Stage::VERTEX, .filepath = "rot.vert.glsl"};
-    Shader_dsc frag = {.stage = Shader_Stage::FRAGMENT, .filepath = "shader.frag.glsl"};
+    // pipeline does not exist
+    if (!fetch_pipeline) {
 
-    Pipeline_dsc dsc = {.layout_dsc = {xy, rgb},
-                        .vertex = vert,
-                        .fragement = frag,
-                        .cull_mode = Cull_Mode::BACK,
-                        .draw_topology = Draw_Topology::TRIANGLE};
+        Layout_dsc xy = {.components = 2};
+        Layout_dsc rgb = {.components = 3};
 
-    std::shared_ptr<Render_Command> pipe_cmd = std::make_shared<Create_Pipeline>(this->p_id, dsc);
+        Shader_dsc vert = {.stage = Shader_Stage::VERTEX, .filepath = "rot.vert.glsl"};
+        Shader_dsc frag = {.stage = Shader_Stage::FRAGMENT, .filepath = "shader.frag.glsl"};
 
-    ctx.render_queue.enqueue(pipe_cmd);
+        Pipeline_dsc dsc = {.layout_dsc = {xy, rgb},
+                            .vertex = vert,
+                            .fragement = frag,
+                            .cull_mode = Cull_Mode::BACK,
+                            .draw_topology = Draw_Topology::TRIANGLE};
+
+        std::shared_ptr<Render_Command> pipe_cmd =
+            std::make_shared<Create_Pipeline>(this->p_id, dsc);
+
+        ctx.render_queue.enqueue(pipe_cmd);
+
+        ctx.pipeline_manager.insert_overwrite(pipeline_key, this->p_id);
+    }
 
     this->XY = Data_Packet<float>(
         {
@@ -53,7 +58,7 @@ void Rotating_Triangle::pre_run(Engine_Context& ctx) {
             0.5f, -0.5f,  // Bottom-right
             0.0f, 0.5f    // Top
         },
-        xy.components);
+        2);
 
     this->RGB = Data_Packet<float>(
         {
@@ -61,7 +66,8 @@ void Rotating_Triangle::pre_run(Engine_Context& ctx) {
             0.0f, 1.0f, 0.0f, // Green
             0.0f, 0.0f, 1.0f  // Blue
         },
-        rgb.components);
+        3);
+
     auto data_log = Data_Packet<float>::combine({&this->XY, &this->RGB});
 
     if (!data_log) {
@@ -81,7 +87,7 @@ void Rotating_Triangle::pre_run(Engine_Context& ctx) {
     ctx.render_queue.enqueue(uniform_cmd);
 }
 
-void Rotating_Triangle::run(Engine_Context& ctx) {
+void Rotating_Triangle::update_self(Engine_Context& ctx) {
     glm::mat4 model = glm::rotate(glm::mat4(1.0f), glm::radians(++this->rotation_val),
                                   glm::vec3(0.0f, 0.0f, 1.0f));
 
@@ -89,11 +95,7 @@ void Rotating_Triangle::run(Engine_Context& ctx) {
 
     ObjectUBO obj_ubo{.model = model};
 
-    Render_Data obj_data{.data = std::make_unique<std::byte[]>(sizeof(ObjectUBO)),
-                         .size_bytes = sizeof(ObjectUBO)};
-    std::memcpy(obj_data.data.get(), &obj_ubo, sizeof(ObjectUBO));
-
-    *this->uniform_data = obj_data;
+    *this->uniform_data = Render_Data::create(obj_ubo);
 
     std::shared_ptr<Render_Command> uniform_cmd =
         std::make_shared<Set_Uniform>(this->r_id, this->uniform_data);

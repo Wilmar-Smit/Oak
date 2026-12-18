@@ -66,6 +66,11 @@ class Resource_Manager {
         return new_it->second;
     }
 
+    /**
+     * @brief a fetch all method to access all resources through an iterator
+     */
+    auto fetch_all() { return resource_list.begin(); }
+
   protected:
   private:
     std::unordered_map<std::string, Resource> resource_list;

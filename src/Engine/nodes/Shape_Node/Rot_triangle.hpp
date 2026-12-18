@@ -26,13 +26,13 @@ class Rotating_Triangle : public INode {
     Rotating_Triangle();
     virtual ~Rotating_Triangle();
 
-    void pre_run(Engine_Context& ctx) override;
+    void setup(Engine_Context& ctx) override;
 
     /**
      * @brief rotate the co_ords and submit to renderer
      * @todo when engine communication exists
      */
-    void run(Engine_Context& ctx) override;
+    void update_self(Engine_Context& ctx) override;
 
   protected:
 };
