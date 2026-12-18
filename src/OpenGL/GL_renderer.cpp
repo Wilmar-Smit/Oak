@@ -231,6 +231,7 @@ void GL_Renderer::submit_test() {
         glm::rotate(glm::mat4(1.0f), glm::radians(180.0f), glm::vec3(0.0f, 0.0f, 1.0f));
 
     ObjectUBO obj_ubo{.model = model};
+
     Render_Data obj_data{.data = std::make_unique<std::byte[]>(sizeof(ObjectUBO)),
                          .size_bytes = sizeof(ObjectUBO)};
     std::memcpy(obj_data.data.get(), &obj_ubo, sizeof(ObjectUBO));

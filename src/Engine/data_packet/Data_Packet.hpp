@@ -15,7 +15,7 @@ namespace oak {
  * @brief data used directly by the renderer
  */
 struct Render_Data {
-    std::shared_ptr<std::byte[]> data;
+    std::shared_ptr<std::byte[]> data = nullptr;
     size_t size_bytes = 0;
 };
 /**

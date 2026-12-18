@@ -5,16 +5,14 @@
 #include <memory>
 namespace oak {
 
-class Create_Renderable : public Render_Command {
+class Set_Uniform : public Render_Command {
   public:
-    Create_Renderable(std::shared_ptr<Pipeline_Id> pipe_id, std::shared_ptr<Render_Id> r_id,
-                      Render_Data data);
+    Set_Uniform(std::shared_ptr<Render_Id> r_id, std::shared_ptr<Render_Data> data);
     void execute(Renderer& renderer) override;
 
   private:
-    std::shared_ptr<Pipeline_Id> pipe_id;
     std::shared_ptr<Render_Id> r_id;
-    Render_Data data;
+    std::shared_ptr<Render_Data> data;
 
   protected:
 };
