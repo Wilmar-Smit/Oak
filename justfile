@@ -26,6 +26,9 @@ run-sanitize: build-sanitize
 run: build
     ./build/dev/src/oak
 
+run-release: build-release
+    ./build/release/src/oak
+
 test-sanitize: build-sanitize
     LSAN_OPTIONS="suppressions={{ justfile_directory() }}/lsan.supp" ctest --preset sanitize --output-on-failure
 

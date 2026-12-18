@@ -1,6 +1,5 @@
 #include "App.hpp"
 #include "Engine/Engine.hpp"
-#include "Engine/nodes/Shape_Node/Rot_triangle.hpp"
 #include "OpenGL/GL_Window.hpp"
 #include "Window/Event/Event.hpp"
 #include "Window/Iwindow.hpp"
@@ -122,7 +121,6 @@ int App::SDL_GL_Start() {
 
     return 0;
 }
-
 float App::fps(bool print) {
     current_time = Clock::now();
     double dt = std::chrono::duration<double>(current_time - last_time).count();
@@ -137,10 +135,12 @@ float App::fps(bool print) {
                   << " ms)\n";
         elapsed_frames = 0;
         accumulated_time = 0.0;
-        last_time = Clock::now();
     }
 
-    return dt;
-}
+    if (dt > 0.05) {
+        dt = 0.05;
+    }
 
+    return static_cast<float>(dt);
+}
 } // namespace oak

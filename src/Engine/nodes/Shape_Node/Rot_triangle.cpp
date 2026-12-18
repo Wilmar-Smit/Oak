@@ -52,11 +52,15 @@ void Rotating_Triangle::setup(Engine_Context& ctx) {
         ctx.pipeline_manager.insert_overwrite(pipeline_key, this->p_id);
     }
 
+    constexpr float r = 1.0f;       // Distance from center to each vertex
+    const float cos30 = 0.8660254f; // std::sqrt(3.0f) / 2.0f
+    const float sin30 = 0.5f;
+
     this->XY = Data_Packet<float>(
         {
-            -0.5f, -0.5f, // Bottom-left
-            0.5f, -0.5f,  // Bottom-right
-            0.0f, 0.5f    // Top
+            -r * cos30, -r * sin30, // Bottom-left
+            r * cos30, -r * sin30,  // Bottom-right
+            0.0f, r                 // Top
         },
         2);
 
@@ -88,8 +92,15 @@ void Rotating_Triangle::setup(Engine_Context& ctx) {
 }
 
 void Rotating_Triangle::update_self(Engine_Context& ctx) {
-    glm::mat4 model = glm::rotate(glm::mat4(1.0f), glm::radians(++this->rotation_val),
-                                  glm::vec3(0.0f, 0.0f, 1.0f));
+    constexpr float rotation_speed = 90.0f;
+    this->rotation_val += rotation_speed * ctx.delta_time;
+
+    if (this->rotation_val >= 360.0f) {
+        this->rotation_val -= 360.0f;
+    }
+
+    glm::mat4 model =
+        glm::rotate(glm::mat4(1.0f), glm::radians(this->rotation_val), glm::vec3(0.0f, 0.0f, 1.0f));
 
     this->model_mat = model;
 
@@ -101,6 +112,5 @@ void Rotating_Triangle::update_self(Engine_Context& ctx) {
         std::make_shared<Set_Uniform>(this->r_id, this->uniform_data);
 
     ctx.render_queue.enqueue(uniform_cmd);
-};
-
+}
 } // namespace oak
