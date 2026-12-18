@@ -139,14 +139,14 @@ GL_Renderer::set_renderable_uniform(std::shared_ptr<Render_Id> r_id, Render_Data
     return true;
 }
 
-std::expected<bool, std::string> GL_Renderer::set_pipeline_uniform(Pipeline_Id p_id,
-                                                                   Render_Data& data) {
+std::expected<bool, std::string>
+GL_Renderer::set_pipeline_uniform(std::shared_ptr<Pipeline_Id> p_id, Render_Data& data) {
 
-    if (p_id.index >= pipelines.size()) {
+    if (p_id->index >= pipelines.size()) {
         return std::unexpected("Invalid Pipeline ID");
     }
 
-    auto& pipeline = this->pipelines[p_id.index];
+    auto& pipeline = this->pipelines[p_id->index];
     pipeline->set_uniform(std::unique_ptr<UBO>(new UBO(data, 0)));
 
     return true;
@@ -173,11 +173,15 @@ void GL_Renderer::submit_test() {
                         .cull_mode = Cull_Mode::BACK,
                         .draw_topology = Draw_Topology::TRIANGLE};
 
-    auto pipe = create_pipeline(dsc);
-    if (!pipe) {
-        std::cerr << "Pipe creation has failed " << pipe.error() << std::endl;
+    auto pipe_log = create_pipeline(dsc);
+    if (!pipe_log) {
+        std::cerr << "Pipe creation has failed " << pipe_log.error() << std::endl;
         return;
     }
+
+    std::shared_ptr<Pipeline_Id> pipe = std::make_shared<Pipeline_Id>();
+
+    *pipe = pipe_log.value();
 
     int width = 800, height = 600;
 
@@ -191,7 +195,7 @@ void GL_Renderer::submit_test() {
     CameraUBO cam_ubo{.view_proj = projection * view};
     Render_Data cam_data = Render_Data::create(cam_ubo);
 
-    if (auto res = set_pipeline_uniform(*pipe, cam_data); !res) {
+    if (auto res = set_pipeline_uniform(pipe, cam_data); !res) {
         std::cerr << "Pipeline uniform failed: " << res.error() << std::endl;
         return;
     }

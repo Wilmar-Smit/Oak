@@ -59,7 +59,7 @@ class Renderer {
     virtual std::expected<bool, std::string> set_renderable_uniform(std::shared_ptr<Render_Id> r_id,
                                                                     Render_Data& data) = 0;
 
-    virtual std::expected<bool, std::string> set_pipeline_uniform(Pipeline_Id r_id,
+    virtual std::expected<bool, std::string> set_pipeline_uniform(std::shared_ptr<Pipeline_Id> r_id,
                                                                   Render_Data& data) = 0;
 
     /**

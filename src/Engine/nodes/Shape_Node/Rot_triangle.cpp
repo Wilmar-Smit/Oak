@@ -35,7 +35,7 @@ void Rotating_Triangle::setup(Engine_Context& ctx) {
         Layout_dsc xy = {.components = 2};
         Layout_dsc rgb = {.components = 3};
 
-        Shader_dsc vert = {.stage = Shader_Stage::VERTEX, .filepath = "rot.vert.glsl"};
+        Shader_dsc vert = {.stage = Shader_Stage::VERTEX, .filepath = "shader.vert.glsl"};
         Shader_dsc frag = {.stage = Shader_Stage::FRAGMENT, .filepath = "shader.frag.glsl"};
 
         Pipeline_dsc dsc = {.layout_dsc = {xy, rgb},

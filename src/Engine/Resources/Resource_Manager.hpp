@@ -66,10 +66,15 @@ class Resource_Manager {
         return new_it->second;
     }
 
-    /**
-     * @brief a fetch all method to access all resources through an iterator
-     */
-    auto fetch_all() { return resource_list.begin(); }
+    // Non-const iterators (allows modifying values if needed)
+    auto begin() { return resource_list.begin(); }
+    auto end() { return resource_list.end(); }
+
+    // Const iterators (for read-only access / const Resource_Manager)
+    auto begin() const { return resource_list.begin(); }
+    auto end() const { return resource_list.end(); }
+    auto cbegin() const { return resource_list.cbegin(); }
+    auto cend() const { return resource_list.cend(); }
 
   protected:
   private:

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Engine/data_packet/Data_Packet.hpp"
-#include "Engine/nodes/Inode.hpp"
+#include "Engine/nodes/Node.hpp"
 #include "Renderer/Renderer.hpp"
 #include <glm/ext/matrix_float4x4.hpp>
 #include <memory>
@@ -11,7 +11,7 @@ struct alignas(16) ObjectUBO {
     glm::mat4 model;
 };
 
-class Rotating_Triangle : public INode {
+class Rotating_Triangle : public Node {
   private:
     Data_Packet<float> XY;
     Data_Packet<float> RGB;

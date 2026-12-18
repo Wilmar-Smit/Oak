@@ -53,7 +53,8 @@ expected<string, string> App::start_loop() {
     window->start();
     running = true;
 
-    this->engine->set_root(new Rotating_Triangle());
+    engine->init_nodes();
+    engine->setup();
 
     while (running) {
         engine->run_render_commands();

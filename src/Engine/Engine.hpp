@@ -2,17 +2,15 @@
 
 #include "Engine/Render_Command/Render_Command.hpp"
 #include "Engine/Resources/Pipeline_Manager/Pipeline_Manager.hpp"
-#include "Engine/nodes/Inode.hpp"
-#include "Engine/nodes/Shape_Node/Rot_triangle.hpp"
+#include "Engine/nodes/Node.hpp"
 #include "Renderer/Renderer.hpp"
 #include "readerwriterqueue.h"
-#include <cstddef>
 #include <memory>
 #include <queue>
 
 namespace oak {
 using Render_Queue = moodycamel::ReaderWriterQueue<std::shared_ptr<Render_Command>>;
-using Init_Queue = std::queue<std::shared_ptr<INode>>;
+using Init_Queue = std::queue<std::shared_ptr<Node>>;
 
 struct Engine_Context {
     float delta_time;
@@ -44,22 +42,16 @@ class Engine {
      */
     void run(float delta_time);
 
-    void run_render_commands() {
-        std::shared_ptr<Render_Command> rc;
-        while (engine_context.render_queue.try_dequeue(rc)) {
-            if (rc) {
-                rc->execute(*this->renderer);
-            }
-        }
-    }
+    void run_render_commands();
 
-    void set_root(INode* node) {
-        this->root = std::shared_ptr<INode>(node);
-        this->root->setup(this->engine_context);
-    };
+    void init_nodes();
+
+    void setup();
+
+    std::shared_ptr<Node> access_root();
 
   private:
-    std::shared_ptr<INode> root = nullptr;
+    std::shared_ptr<Node> root = std::shared_ptr<Node>{};
     std::shared_ptr<Renderer> renderer = nullptr;
     Engine_Context engine_context;
 };
