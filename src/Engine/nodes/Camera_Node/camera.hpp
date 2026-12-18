@@ -10,6 +10,9 @@ struct alignas(16) CameraUBO {
     glm::mat4 view_proj;
 };
 
+/**
+ * @todo does not account for pipelines set after creation fix?
+ */
 class Camera : public Node {
   private:
     CameraUBO camera{0};
